@@ -430,6 +430,1204 @@ export const articles: Article[] = [
       { kind: "link", label: bi("私隐专员公署：AI迷城历险记发布说明", "PCPD: Announcement of Adventure in the AI Labyrinth"), url: "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260317.html" }
     ],
     status: "editorial-preview", author: editorialAuthor, reviewer: null, publishedAt: null, updatedAt: null
+  },
+  {
+    "slug": "dse-subject-choice-strategy",
+    "channel": "education",
+    "title": {
+      "zh": "DSE选科不是押题：用能力、兴趣与升学要求建立组合",
+      "en": "Choosing HKDSE Subjects: Build a Combination Around Ability, Interest and Entry Requirements"
+    },
+    "summary": {
+      "zh": "中三选科需要同时考虑学生的能力、兴趣、学校实际开科和未来课程要求。选科不是猜测哪科最容易，也不是单凭某个职业倒推。",
+      "en": "S3 subject selection should consider a learner’s strengths, interests, the subjects actually offered by the school and future programme requirements. It is not simply a search for the easiest subject or a single career prediction."
+    },
+    "image": "/images/education-v3/education-hero.png",
+    "tags": [
+      {
+        "zh": "DSE选科",
+        "en": "HKDSE subject choice"
+      },
+      {
+        "zh": "中三规划",
+        "en": "S3 planning"
+      },
+      {
+        "zh": "应用学习",
+        "en": "Applied Learning"
+      }
+    ],
+    "source": {
+      "name": "Education Bureau — Junior and Senior Secondary Level",
+      "url": "https://lifeplanning.edb.gov.hk/en/parents/junior-senior-secondary-level.html",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "高中课程包括四个核心科目、两至三科选修科及其他学习经历。",
+        "en": "The senior secondary curriculum includes four core subjects, two to three electives and other learning experiences."
+      },
+      {
+        "zh": "选修可涉及甲类科目、应用学习或其他语言，实际开科由学校按校情决定。",
+        "en": "Electives may include Category A subjects, Applied Learning or other languages; actual offerings depend on each school."
+      },
+      {
+        "zh": "大学专业要求应逐个核对，不应把坊间所谓必选科当作统一规则。",
+        "en": "Check each university programme’s prerequisites instead of relying on generic claims about compulsory subjects."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "教育局生涯规划资料指出，中三学生选择高中选修科是重要的生涯规划环节，并提醒家长聆听学生意见，避免单方面期望增加压力。",
+        "en": "The EDB life-planning information describes S3 subject selection as an important life-planning decision and encourages parents to listen to students rather than impose unilateral expectations."
+      },
+      {
+        "zh": "高中课程包括中文、英文、数学、公民与社会发展四个核心科目，以及两至三科选修科；选修可从甲类科目、应用学习和其他语言等类别考虑。",
+        "en": "The senior secondary curriculum has four core subjects—Chinese, English, Mathematics and Citizenship and Social Development—plus two to three electives, which may be selected from Category A subjects, Applied Learning and other languages."
+      },
+      {
+        "zh": "学校会按校本情况、学生需要、兴趣和能力决定提供哪些选修科，因此学生的选择还受学校实际课表和开科安排影响。",
+        "en": "Schools decide which electives to offer according to their context, students’ needs, interests and abilities, so actual timetables and subject availability matter."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "合理选科要同时看三层：学生能否持续投入、科目组合是否形成有意义的学习路径，以及目标课程有没有明确先修要求。只追逐热门科目，可能造成学习负担与兴趣脱节。",
+        "en": "A sound choice considers three layers: whether the learner can sustain engagement, whether the combination forms a coherent learning pathway, and whether target programmes specify prerequisites. Chasing popular subjects alone may create a mismatch between workload and interest."
+      },
+      {
+        "zh": "应用学习不是传统学科的简单替代品。它强调与职业相关的学习情境和能力发展，但其升学认可仍须按目标院校及课程的实际收生政策核实。",
+        "en": "Applied Learning is not merely a substitute for an academic subject. It emphasizes career-related contexts and competencies, while its recognition for further study must still be checked against each receiving institution’s admissions policy."
+      },
+      {
+        "zh": "选科决定可以保留弹性：先列出几个可能方向，再逐项检查大学要求、学校开科、学生成绩趋势和可承受的学习组合。",
+        "en": "Subject decisions can preserve flexibility: identify several possible directions, then check university requirements, school offerings, academic trends and a sustainable workload."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "与学生一起列出兴趣、较强科目、需要支援的科目及不希望长期投入的领域。",
+        "en": "List the student’s interests, stronger subjects, subjects needing support and areas they do not wish to pursue long term."
+      },
+      {
+        "zh": "向学校取得当年选科手册、开科条件、时间表和组合限制。",
+        "en": "Obtain the current subject-selection handbook, class-opening conditions, timetable and combination restrictions from the school."
+      },
+      {
+        "zh": "对每个目标专业查阅大学官网的指定科目和英语要求，并保存核验日期。",
+        "en": "Check prerequisite subjects and English requirements on each target university’s official website and record the date checked."
+      },
+      {
+        "zh": "把选择结果与学生讨论，而不是只以家长目标或单次考试成绩决定。",
+        "en": "Discuss the final combination with the student instead of deciding solely from parental goals or one examination result."
+      }
+    ],
+    "related": [
+      "identity",
+      "perspectives"
+    ],
+    "topic": "hong-kong-education",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "教育局：中学阶段生涯规划与选科资料",
+          "en": "EDB: Secondary-level life planning and subject selection"
+        },
+        "url": "https://lifeplanning.edb.gov.hk/en/parents/junior-senior-secondary-level.html"
+      },
+      {
+        "kind": "link",
+        "label": {
+          "zh": "教育局：应用学习课程",
+          "en": "EDB: Applied Learning"
+        },
+        "url": "https://www.edb.gov.hk/en/apl/"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "ib-diploma-subject-and-core-planning",
+    "channel": "education",
+    "title": {
+      "zh": "IB Diploma选科与核心课程：六大学科组之外，还要规划TOK、EE与CAS",
+      "en": "Planning the IB Diploma: Six Subject Groups Plus TOK, the Extended Essay and CAS"
+    },
+    "summary": {
+      "zh": "IB Diploma不是六门科目的简单组合。学生还需统筹知识理论、拓展论文和创造、活动与服务，规划时应同时考虑学术方向与持续投入。",
+      "en": "The IB Diploma is more than a set of six subjects. Students also coordinate Theory of Knowledge, the Extended Essay and Creativity, Activity, Service, balancing academic direction with sustained engagement."
+    },
+    "image": "/images/education-v3/compass-champagne.png",
+    "tags": [
+      {
+        "zh": "IB Diploma",
+        "en": "IB Diploma"
+      },
+      {
+        "zh": "TOK",
+        "en": "Theory of Knowledge"
+      },
+      {
+        "zh": "EE与CAS",
+        "en": "EE and CAS"
+      }
+    ],
+    "source": {
+      "name": "International Baccalaureate — DP Curriculum",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "DP课程由六大学科组与三项核心组成。",
+        "en": "The DP combines six subject groups with three core components."
+      },
+      {
+        "zh": "三项核心是TOK、Extended Essay及CAS。",
+        "en": "The core comprises TOK, the Extended Essay and CAS."
+      },
+      {
+        "zh": "大学先修科目与语言要求仍须按国家、院校和专业分别核实。",
+        "en": "University prerequisites and language requirements must still be checked by country, institution and programme."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "国际文凭组织说明，DP课程由六大学科组和核心课程组成；核心旨在拓展学习经验，并要求学生应用知识与技能。",
+        "en": "The IB states that the DP consists of six subject groups and the DP core, designed to broaden educational experience and require students to apply knowledge and skills."
+      },
+      {
+        "zh": "核心包括Creativity, Activity, Service（CAS）、Extended Essay（EE）及Theory of Knowledge（TOK）。",
+        "en": "The core includes Creativity, Activity, Service (CAS), the Extended Essay (EE) and Theory of Knowledge (TOK)."
+      },
+      {
+        "zh": "六大学科组涵盖语言与文学、语言习得、个人与社会、科学、数学及艺术；部分学科具有跨学科性质。",
+        "en": "The six subject groups cover studies in language and literature, language acquisition, individuals and societies, sciences, mathematics and the arts; some subjects are interdisciplinary."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "规划IB组合时，不能只问学生喜欢哪六科。应同时看目标大学课程的先修科目、学生现有学术基础、语言学习负担、学校可提供的科目及核心任务时间线。",
+        "en": "IB planning should go beyond asking which six subjects a student likes. Consider target-programme prerequisites, academic foundations, language workload, school subject availability and the timeline for core components."
+      },
+      {
+        "zh": "EE需要长期研究和写作，TOK强调知识如何建立与评估，CAS要求持续参与创造、活动和服务。这些要求需要分阶段安排，不宜全部挤在大考前。",
+        "en": "The EE requires sustained research and writing, TOK examines how knowledge is constructed and evaluated, and CAS requires ongoing engagement in creativity, activity and service. These should be scheduled in stages rather than left until examination season."
+      },
+      {
+        "zh": "不同大学对HL/SL科目、特定科学或数学课程、语言成绩及预测分的要求并不相同。IB文凭结构本身不能替代专业入学要求核对。",
+        "en": "Universities differ in HL/SL expectations, specific science or mathematics subjects, language scores and predicted grades. The diploma structure itself does not replace programme-specific admissions checks."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "先建立目标专业清单，逐校摘录官方HL/SL先修科目和最低语言要求。",
+        "en": "Build a target-programme list and record each university’s official HL/SL prerequisites and language requirements."
+      },
+      {
+        "zh": "与IB协调员确认学校可提供的科目、级别、时间表及选科限制。",
+        "en": "Confirm available subjects, levels, timetable and restrictions with the IB coordinator."
+      },
+      {
+        "zh": "为EE、TOK和CAS分别建立里程碑，预留导师反馈和修改时间。",
+        "en": "Set separate milestones for the EE, TOK and CAS, allowing time for supervisor feedback and revision."
+      },
+      {
+        "zh": "每学期复核学术负荷、睡眠、活动安排和目标专业是否变化。",
+        "en": "Review academic load, sleep, activities and target-programme changes each term."
+      }
+    ],
+    "related": [
+      "identity",
+      "perspectives"
+    ],
+    "topic": "hong-kong-education",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "IB官方：Diploma Programme课程结构",
+          "en": "IB: Diploma Programme curriculum"
+        },
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "cambridge-as-a-level-route-selection",
+    "channel": "education",
+    "title": {
+      "zh": "Cambridge AS与A Level如何选择：时间、深度与大学认可要一起看",
+      "en": "Choosing Cambridge AS or A Level: Consider Time, Depth and University Recognition"
+    },
+    "summary": {
+      "zh": "AS Level与完整A Level在课程覆盖和学习时间上不同。选择前应核对目标国家、大学和专业是否接受相应组合，而不是假设所有院校采用同一标准。",
+      "en": "AS Level and full A Level differ in coverage and study time. Before choosing, check whether the target country, university and programme accept the intended combination; institutions do not all use the same rules."
+    },
+    "image": "/images/education-v3/education-hero.png",
+    "tags": [
+      {
+        "zh": "A Level",
+        "en": "A Level"
+      },
+      {
+        "zh": "AS Level",
+        "en": "AS Level"
+      },
+      {
+        "zh": "海外升学",
+        "en": "Overseas admissions"
+      }
+    ],
+    "source": {
+      "name": "Cambridge International — Routes to University",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/recognition-and-acceptance/schools-and-students/routes-to-university/",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "Cambridge AS Level约涵盖A Level一半内容，可作为独立申请资格或继续修读完整A Level的阶段。",
+        "en": "Cambridge AS Level covers about half the content of an A Level and may be used as a qualification or as a stage toward the full A Level."
+      },
+      {
+        "zh": "大学是否接受AS组合及如何计入录取，须逐校逐专业核实。",
+        "en": "Acceptance and treatment of AS combinations must be checked by university and programme."
+      },
+      {
+        "zh": "课程选择还应考虑学科深度、预测成绩、学习时间及专业先修要求。",
+        "en": "Subject choice should also consider depth, predicted grades, study time and prerequisites."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "Cambridge International说明，AS Level包含A Level约一半课程内容，部分学生可在一年或更短时间完成；之后亦可继续修读完整A Level。",
+        "en": "Cambridge International states that AS Level contains about half the content of an A Level and may be completed in a year or less by some students, with the option to continue to the full A Level."
+      },
+      {
+        "zh": "Cambridge指出，许多大学欢迎AS Level申请，但各大学和课程的认可要求不同，申请人需要查阅目标大学的具体政策。",
+        "en": "Cambridge notes that many universities welcome AS Level applications, but recognition requirements vary and applicants should consult each target university’s policy."
+      },
+      {
+        "zh": "Cambridge提供A Level与AS Level不同升学路线的资料，并强调课程应配合学生志向、能力和预算。",
+        "en": "Cambridge presents different university routes using A Level and AS Level and emphasizes fit with a student’s aspirations, ability and budget."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "如果目标是高度专业化课程，例如医学、工程或特定理科，先核对是否要求完整A Level、指定科目或特定成绩，再决定是否缩短学习路线。",
+        "en": "For highly specialized programmes such as medicine, engineering or certain sciences, first check whether full A Levels, specific subjects or grades are required before choosing a shorter route."
+      },
+      {
+        "zh": "AS Level可能为仍在探索方向的学生提供弹性，但若目标大学只按完整A Level组合评估，过早停止延伸学习可能限制选择。",
+        "en": "AS Level may offer flexibility to students still exploring their direction, but stopping before full A Levels may limit options where universities assess complete A Level combinations."
+      },
+      {
+        "zh": "不要把Cambridge的全球认可介绍理解为每一所大学、每一个专业都接受同样的科目数或成绩组合。最终以大学当年招生网页和书面回复为准。",
+        "en": "Do not interpret Cambridge’s broad recognition information as proof that every university and programme accepts the same number of subjects or grade combinations. Use the university’s current admissions page and written response."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "列出目标国家、大学和专业，逐项查阅其AS与A Level认可政策。",
+        "en": "List target countries, universities and programmes, then check their AS and A Level recognition policies individually."
+      },
+      {
+        "zh": "核对指定科目、科目数量、成绩等级、英语要求和是否需要完整A Level。",
+        "en": "Check required subjects, subject count, grades, English requirements and whether full A Levels are needed."
+      },
+      {
+        "zh": "将课程长度、考试安排、重考机会和申请时间线放在同一张表比较。",
+        "en": "Compare course duration, examination sessions, resit opportunities and application timelines in one table."
+      },
+      {
+        "zh": "在缩短课程前，向目标大学招生部门取得书面确认。",
+        "en": "Obtain written confirmation from target admissions offices before shortening the study route."
+      }
+    ],
+    "related": [
+      "identity",
+      "perspectives"
+    ],
+    "topic": "hong-kong-education",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "Cambridge International：大学升学路线",
+          "en": "Cambridge International: Routes to university"
+        },
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/recognition-and-acceptance/schools-and-students/routes-to-university/"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "ttps-extension-evidence-planning",
+    "channel": "identity",
+    "title": {
+      "zh": "高才通续签准备：把工作、收入与在港生活证据提前整理",
+      "en": "Planning a TTPS Extension: Organize Employment, Income and Hong Kong Residence Evidence"
+    },
+    "summary": {
+      "zh": "高才通续签不是只看签证到期日。申请人需要按所属类别和实际情况准备就业或创业证明，并在入境处规定的时间窗口内提交。",
+      "en": "A TTPS extension is not just about the expiry date. Applicants should prepare employment or business evidence according to their circumstances and submit within the Immigration Department’s specified window."
+    },
+    "image": "/images/identity-v3/identity-hong-kong.png",
+    "tags": [
+      {
+        "zh": "高才通",
+        "en": "TTPS"
+      },
+      {
+        "zh": "续签",
+        "en": "Extension of stay"
+      },
+      {
+        "zh": "在港工作",
+        "en": "Hong Kong employment"
+      }
+    ],
+    "source": {
+      "name": "Immigration Department — Top Talent Pass Scheme",
+      "url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "TTPS不同类别的初次逗留期限不同。",
+        "en": "Initial stay periods differ by TTPS category."
+      },
+      {
+        "zh": "续签通常须在逗留期限届满前三个月内申请。",
+        "en": "An extension application may generally be submitted within three months before the limit of stay expires."
+      },
+      {
+        "zh": "受雇或创业申请人须按要求证明实际工作、收入或业务情况。",
+        "en": "Employed or business applicants must evidence their actual employment, income or business circumstances."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "入境处现行TTPS页面列明，A类申请人通常获批36个月，B类和C类通常获批24个月；申请人入境时一般不需先取得香港工作聘书。",
+        "en": "The Immigration Department’s current TTPS page states that Category A applicants are normally granted 36 months, while Categories B and C are normally granted 24 months; an employment offer in Hong Kong is not generally required at the point of application."
+      },
+      {
+        "zh": "入境处说明，申请人可在逗留期限届满前三个月内申请延期，并须按情况证明已在香港受雇且有稳定收入，或已在香港建立或参与业务。",
+        "en": "The Immigration Department says applicants may apply for an extension within three months before their limit of stay expires and must show, as applicable, employment with stable income or that they have established or joined a business in Hong Kong."
+      },
+      {
+        "zh": "续签评估会考虑多项因素，例如薪酬、工作水平、对香港带来的经济效益及在港逗留时间；是否批准由入境处按个案决定。",
+        "en": "Extension assessment considers multiple factors, including remuneration, job level, economic contribution and period of stay in Hong Kong; approval remains a case-specific decision of the Immigration Department."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "准备续签时应先区分签证类别、现有逗留条件和实际工作状态。初次申请时不需要聘书，并不代表续签时不需要证明在港就业或创业。",
+        "en": "For extension planning, distinguish the visa category, current conditions of stay and actual employment status. Not needing a job offer for initial application does not mean no employment or business evidence is needed for extension."
+      },
+      {
+        "zh": "证据应围绕真实活动形成：雇佣合约、职位职责、薪酬记录、税务文件、强积金记录或公司经营资料，具体适用材料以入境处清单和申请人情况为准。",
+        "en": "Evidence should reflect genuine activity, such as employment contracts, job duties, remuneration records, tax documents, MPF records or business information. The applicable documents depend on the official checklist and the applicant’s circumstances."
+      },
+      {
+        "zh": "家庭成员的受养人逗留安排需独立检查，主申请人续签不应被视为每位家庭成员的续签已自动完成。",
+        "en": "Dependant arrangements should be checked separately; the principal applicant’s extension should not be treated as automatically completing every family member’s extension."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "记录主申请人及每位受养人的逗留期限，并建立至少提前数月的准备提醒。",
+        "en": "Record the limit of stay for the principal applicant and each dependant, and set preparation reminders several months ahead."
+      },
+      {
+        "zh": "按实际受雇或创业情况整理合同、薪酬、税务及业务证明。",
+        "en": "Organize contracts, remuneration, tax and business evidence according to actual employment or business circumstances."
+      },
+      {
+        "zh": "核对入境处最新申请表、费用、文件清单和提交窗口。",
+        "en": "Check the latest Immigration Department forms, fees, document list and submission window."
+      },
+      {
+        "zh": "如工作、收入或家庭关系出现变化，先核对其对逗留条件的影响，不要依赖旧个案经验。",
+        "en": "If employment, income or family circumstances change, check the effect on conditions of stay rather than relying on past cases."
+      }
+    ],
+    "related": [
+      "education",
+      "wealth",
+      "perspectives"
+    ],
+    "topic": "identity-global",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "入境处：高才通计划及延期逗留",
+          "en": "Immigration Department: TTPS and extension of stay"
+        },
+        "url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "dependant-extension-family-continuity",
+    "channel": "identity",
+    "title": {
+      "zh": "受养人续期要独立核对：担保关系变化可能影响全家安排",
+      "en": "Dependant Extensions Need Separate Checks: Changes in Sponsorship Can Affect Family Plans"
+    },
+    "summary": {
+      "zh": "受养人的逗留安排与担保人的身份及持续符合资格有关。家庭关系、担保人居港情况或签证类别变化时，应逐人核实后续影响。",
+      "en": "A dependant’s stay is linked to the sponsor’s status and continuing eligibility. Changes in family relationships, the sponsor’s residence or visa category should trigger an individual review."
+    },
+    "image": "/images/identity-v3/identity-family.png",
+    "tags": [
+      {
+        "zh": "受养人",
+        "en": "Dependants"
+      },
+      {
+        "zh": "家庭身份",
+        "en": "Family immigration"
+      },
+      {
+        "zh": "续期规划",
+        "en": "Extension planning"
+      }
+    ],
+    "source": {
+      "name": "Immigration Department — Dependants",
+      "url": "https://www.immd.gov.hk/eng/services/visas/residence_as_dependant.html",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "受养人安排取决于担保人所属入境类别及适用家庭成员范围。",
+        "en": "Dependant arrangements depend on the sponsor’s immigration category and the applicable family-member scope."
+      },
+      {
+        "zh": "续期时须持续符合受养人资格，担保人也须符合相关居港要求。",
+        "en": "At extension, dependant eligibility must continue to be met and the sponsor must satisfy the relevant residence requirements."
+      },
+      {
+        "zh": "婚姻关系或担保人情况变化可能影响受养人续期。",
+        "en": "Changes in marital relationship or sponsor circumstances may affect an extension."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "入境处受养人页面按不同担保人入境计划列明适用范围，并说明并非所有类别或所有家庭关系都采用相同安排。",
+        "en": "The Immigration Department’s dependants page sets out eligible scopes by sponsor admission scheme and explains that arrangements are not identical across all categories or family relationships."
+      },
+      {
+        "zh": "受养人延期申请通常可在现有逗留期限届满前三个月内提交，并须继续符合受养人入境资格。",
+        "en": "A dependant extension may generally be submitted within three months before the current limit of stay expires, subject to continued eligibility under the dependant arrangement."
+      },
+      {
+        "zh": "入境处举例指出，婚姻关系变化或担保人去世等情况，可能构成失去担保资格的变化；担保人亦须继续是真实居港居民。",
+        "en": "The Immigration Department gives examples such as a change in marital relationship or the sponsor’s death as circumstances that may affect sponsorship eligibility; the sponsor must also remain a bona fide Hong Kong resident living in Hong Kong."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "家庭应把主申请人与每位受养人的身份记录分开管理。签证类别、到期日、续期窗口和可从事活动的条件可能不同。",
+        "en": "Families should maintain separate status records for the principal applicant and each dependant. Visa category, expiry date, extension window and permitted activities may differ."
+      },
+      {
+        "zh": "家庭成员关系的事实变化不应等到续签时才发现。婚姻、子女年龄、监护安排或担保人工作与居港情况改变时，应尽早核对官方规则。",
+        "en": "Changes in family circumstances should not be discovered only at renewal. Changes in marriage, a child’s age, guardianship arrangements, or the sponsor’s work and residence should prompt an early review of official rules."
+      },
+      {
+        "zh": "受养人身份、教育资格、大学本地生分类和公共服务资格是不同判断。一个领域的批准不能自动推导另一个领域的资格。",
+        "en": "Dependant status, education eligibility, university local-student classification and public-service eligibility are separate determinations. Approval in one area does not automatically establish eligibility in another."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "建立每位家庭成员独立的签证档案，记录担保人、计划类别、逗留条件和到期日。",
+        "en": "Maintain a separate visa record for each family member, including sponsor, scheme category, conditions of stay and expiry date."
+      },
+      {
+        "zh": "在婚姻、子女年龄、监护或担保人工作情况变化时，立即检查入境处规则。",
+        "en": "Review Immigration Department rules promptly when marriage, a child’s age, guardianship or the sponsor’s employment changes."
+      },
+      {
+        "zh": "续期前核对受养人资格、担保人居港情况、文件及费用。",
+        "en": "Before extension, check dependant eligibility, the sponsor’s residence, documents and fees."
+      },
+      {
+        "zh": "涉及家庭关系争议或身份中断风险时，寻求合资格法律或移民专业意见。",
+        "en": "Seek qualified legal or immigration advice where family disputes or interruption of status may arise."
+      }
+    ],
+    "related": [
+      "education",
+      "wealth",
+      "perspectives"
+    ],
+    "topic": "identity-global",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "入境处：受养人入境及延期逗留安排",
+          "en": "Immigration Department: Dependant entry and extension arrangements"
+        },
+        "url": "https://www.immd.gov.hk/eng/services/visas/residence_as_dependant.html"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "mpf-tvc-tax-deduction-planning",
+    "channel": "wealth",
+    "title": {
+      "zh": "强积金可扣税自愿性供款：先看六万元合并上限与提取限制",
+      "en": "MPF Tax-deductible Voluntary Contributions: Understand the HK$60,000 Aggregate Cap and Withdrawal Rules"
+    },
+    "summary": {
+      "zh": "TVC可带来税务扣减，但并非所有自愿供款都可扣税。家庭应先核对资格、合并上限、资金锁定时间及个人税务情况。",
+      "en": "TVC may provide a tax deduction, but not every voluntary MPF contribution qualifies. Check eligibility, the aggregate cap, withdrawal restrictions and personal tax circumstances first."
+    },
+    "image": "/images/wealth-v3/family-harbour.png",
+    "tags": [
+      {
+        "zh": "强积金",
+        "en": "MPF"
+      },
+      {
+        "zh": "TVC",
+        "en": "Tax-deductible voluntary contributions"
+      },
+      {
+        "zh": "退休规划",
+        "en": "Retirement planning"
+      }
+    ],
+    "source": {
+      "name": "MPFA — Tax-deductible Voluntary Contributions",
+      "url": "https://www.mpfa.org.hk/en/mpf-system/voluntary-contributions-or-tax-deductible-voluntary-contributions/tax-deductible-voluntary-contributions",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "TVC是享有相关税务扣减的特定自愿供款类别，不等于所有自愿供款。",
+        "en": "TVC is a specific voluntary contribution type eligible for the relevant tax deduction; not all voluntary contributions qualify."
+      },
+      {
+        "zh": "每年六万元上限与合资格延期年金保费共用。",
+        "en": "The annual HK$60,000 cap is shared with qualifying deferred annuity premiums."
+      },
+      {
+        "zh": "TVC通常须保存至65岁，除法定提前提取情况外。",
+        "en": "TVC is generally preserved until age 65, subject to statutory early-withdrawal grounds."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "积金局说明，TVC是可扣税自愿性供款，合资格人士可在提供TVC账户的强积金计划开立账户并直接供款。",
+        "en": "The MPFA explains that TVC is the tax-deductible voluntary contribution arrangement and eligible persons may open a TVC account under an MPF scheme offering it and contribute directly."
+      },
+      {
+        "zh": "每个课税年度的扣税上限为港币60,000元，并与合资格延期年金保费合并计算；若同年两者均有供款，扣税先计算TVC，再使用剩余额度计算合资格延期年金保费。",
+        "en": "The annual deduction limit is HK$60,000 shared with qualifying deferred annuity premiums. Where both are paid in the same year, the deduction is applied to TVC first and the remaining limit to qualifying deferred annuity premiums."
+      },
+      {
+        "zh": "积金局说明，TVC账户结余一般须到成员65岁才可提取，法例订明的特定提前提取情况除外；TVC账户余额可按规定转移至同一成员其他计划的TVC账户。",
+        "en": "The MPFA says TVC balances are generally withdrawable at age 65, except on statutory early-withdrawal grounds, and may be transferred to another TVC account of the same member under the prescribed rules."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "税务扣减不等于供款没有投资风险，也不代表供款适合所有家庭。选择前要同时考虑流动资金、退休期限、投资选择、收费及风险承受能力。",
+        "en": "A tax deduction does not remove investment risk or make contributions suitable for every household. Consider liquidity, retirement horizon, investment options, fees and risk tolerance together."
+      },
+      {
+        "zh": "六万元是TVC与合资格延期年金保费的合并上限，不是两者各自可扣六万元；若已购买合资格延期年金，留给TVC的扣减空间会相应减少。",
+        "en": "The HK$60,000 limit is shared by TVC and qualifying deferred annuity premiums; it is not a separate HK$60,000 cap for each. QDAP premiums may reduce the remaining deduction room for TVC."
+      },
+      {
+        "zh": "不同强积金计划的费用、基金选择和账户安排可能不同。税务优惠只是其中一项因素，不应取代对产品与个人财务状况的完整评估。",
+        "en": "Fees, fund choices and account arrangements vary across MPF schemes. Tax benefits are only one factor and should not replace a full review of the product and personal finances."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "确认自己是否属于可开立TVC账户的合资格人士，以及目标计划是否提供TVC账户。",
+        "en": "Confirm eligibility to open a TVC account and whether the intended scheme offers one."
+      },
+      {
+        "zh": "汇总同一课税年度已支付的TVC及合资格延期年金保费，计算剩余扣减额度。",
+        "en": "Add up TVC and qualifying deferred annuity premiums paid in the same year of assessment to calculate remaining deduction room."
+      },
+      {
+        "zh": "比较计划收费、基金选择、转移安排和资金提取限制。",
+        "en": "Compare scheme fees, fund choices, transfer arrangements and withdrawal restrictions."
+      },
+      {
+        "zh": "保存积金易供款概要及税务文件；个人实际节税额应按税务情况计算。",
+        "en": "Keep the eMPF contribution summary and tax documents; calculate actual tax savings based on personal tax circumstances."
+      }
+    ],
+    "related": [
+      "identity",
+      "health",
+      "perspectives"
+    ],
+    "topic": "family-wealth",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "积金局：可扣税自愿性供款",
+          "en": "MPFA: Tax-deductible voluntary contributions"
+        },
+        "url": "https://www.mpfa.org.hk/en/mpf-system/voluntary-contributions-or-tax-deductible-voluntary-contributions/tax-deductible-voluntary-contributions"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "hong-kong-cross-border-estate-administration",
+    "channel": "wealth",
+    "title": {
+      "zh": "香港没有遗产税，不等于跨境遗产无需手续：先看遗产管理与资产所在地",
+      "en": "No Hong Kong Estate Duty Does Not Mean No Estate Administration: Start with Asset Location and Probate"
+    },
+    "summary": {
+      "zh": "香港已取消遗产税，但遗产管理、遗嘱认证及跨境资产继承仍可能涉及不同程序和法律。家庭应把税务、遗嘱与资产交接分开规划。",
+      "en": "Hong Kong has abolished estate duty, but estate administration, probate and succession to cross-border assets may still involve different procedures and laws. Separate tax, wills and asset transfer planning."
+    },
+    "image": "/images/wealth-v3/family-harbour.png",
+    "tags": [
+      {
+        "zh": "遗产规划",
+        "en": "Estate planning"
+      },
+      {
+        "zh": "遗嘱认证",
+        "en": "Probate"
+      },
+      {
+        "zh": "跨境资产",
+        "en": "Cross-border assets"
+      }
+    ],
+    "source": {
+      "name": "Hong Kong Judiciary — Guide to Court Services: Probate Registry",
+      "url": "https://www.judiciary.hk/doc/en/court_services_facilities/probate_202302.pdf",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "香港对2006年2月11日或之后死亡人士的遗产不再征收遗产税。",
+        "en": "Hong Kong does not charge estate duty on estates of persons who died on or after 11 February 2006."
+      },
+      {
+        "zh": "取消遗产税不等于银行、物业或公司资产可自动转名。",
+        "en": "Abolition of estate duty does not mean bank, property or company assets transfer automatically."
+      },
+      {
+        "zh": "跨境不动产和动产可能涉及不同的法律连接点。",
+        "en": "Cross-border immovable and movable property may involve different connecting laws."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "税务局说明，遗产税取消条例自2006年2月11日起生效；在该日或之后去世人士的遗产不须缴付遗产税。",
+        "en": "The Inland Revenue Department states that the abolition of estate duty took effect from 11 February 2006 and no estate duty is payable for deaths on or after that date."
+      },
+      {
+        "zh": "香港司法机构的遗产承办处指引说明，遗产管理通常需要先取得Grant，随后收集资产、清偿债务与负债、按法律或遗嘱分配净资产，并准备完整资产及账目清单。",
+        "en": "The Judiciary’s Probate Registry guide explains that estate administration generally begins with a Grant, followed by collecting assets, paying debts and liabilities, distributing the net estate under the law or will, and preparing a full inventory and account."
+      },
+      {
+        "zh": "香港社区法律资讯中心的跨境遗产说明指出，不动产继承通常由资产所在地法律管辖；动产继承通常与死者死亡时的住所地法律有关。复杂跨境情况应寻求法律意见。",
+        "en": "Hong Kong’s Community Legal Information Centre explains that succession to immovable property is generally governed by the law of the place where it is situated, while movable property is generally linked to the deceased’s domicile at death. Complex cross-border cases require legal advice."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "遗产税、遗产承办程序、遗嘱效力和资产所在地法律是不同问题。即使无需缴纳香港遗产税，银行、土地注册、公司股权或海外资产仍可能要求适当授权文件。",
+        "en": "Estate duty, probate, will validity and the law governing asset location are separate questions. Even where no Hong Kong estate duty is payable, banks, land registries, company share registers or overseas institutions may require proper authority documents."
+      },
+      {
+        "zh": "如果家庭在香港及其他司法管辖区持有物业、公司股权、银行账户或保险权益，应先建立资产清单，并确认资产属于个人、联名、信托还是公司持有。",
+        "en": "Where a family holds property, company shares, bank accounts or insurance interests in multiple jurisdictions, first create an asset inventory and identify whether each asset is individually owned, jointly held, held through a trust or owned by a company."
+      },
+      {
+        "zh": "遗嘱可以表达意愿，但不能单独解决所有跨境税务、产权、债务和管理问题。不同司法管辖区可能需要独立文件、认证或法律程序。",
+        "en": "A will expresses intentions but does not by itself resolve every cross-border tax, title, debt and administration issue. Different jurisdictions may require separate documents, authentication or legal procedures."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "整理香港及海外资产清单，记录所在地、登记持有人、账户类型和相关文件。",
+        "en": "Prepare a list of Hong Kong and overseas assets, recording location, registered owner, account type and relevant documents."
+      },
+      {
+        "zh": "核对是否有最新遗嘱、执行人安排、受益人资料及家庭成员联系方式。",
+        "en": "Check whether there is an up-to-date will, executor arrangement, beneficiary information and family contact details."
+      },
+      {
+        "zh": "向香港遗产承办处及资产所在地专业人士核对所需Grant、认证和转名手续。",
+        "en": "Check required Grants, authentication and transfer procedures with the Hong Kong Probate Registry and professionals in each asset jurisdiction."
+      },
+      {
+        "zh": "涉及跨境住所、婚姻、信托或公司持有结构时，寻求具相关司法管辖经验的律师及税务专业人士意见。",
+        "en": "Seek advice from lawyers and tax professionals experienced in the relevant jurisdictions where domicile, marriage, trusts or corporate ownership are involved."
+      }
+    ],
+    "related": [
+      "identity",
+      "health",
+      "perspectives"
+    ],
+    "topic": "family-wealth",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "税务局：遗产税说明",
+          "en": "IRD: Estate duty"
+        },
+        "url": "https://www.ird.gov.hk/eng/tax/edu.htm"
+      },
+      {
+        "kind": "link",
+        "label": {
+          "zh": "司法机构：遗产承办处服务指引",
+          "en": "Judiciary: Guide to Probate Registry services"
+        },
+        "url": "https://www.judiciary.hk/doc/en/court_services_facilities/probate_202302.pdf"
+      },
+      {
+        "kind": "link",
+        "label": {
+          "zh": "社区法律资讯中心：跨境遗产初步问题",
+          "en": "CLIC: Preliminary cross-border probate issues"
+        },
+        "url": "https://www.clic.org.hk/en/topics/probate/preliminary_issues"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "patient-second-opinion-and-record-access",
+    "channel": "health",
+    "title": {
+      "zh": "患者如何准备第二医疗意见：先整理病历、问题与授权",
+      "en": "Preparing for a Second Medical Opinion: Organize Records, Questions and Authorization"
+    },
+    "summary": {
+      "zh": "第二医疗意见有助患者进一步理解诊断与治疗选项。准备时应带齐相关记录、明确想厘清的问题，并尊重患者本人对资料分享的决定。",
+      "en": "A second medical opinion can help a patient better understand a diagnosis and treatment options. Prepare relevant records, clarify questions and respect the patient’s decisions about sharing information."
+    },
+    "image": "/images/health-v2-landscape.png",
+    "tags": [
+      {
+        "zh": "第二医疗意见",
+        "en": "Second medical opinion"
+      },
+      {
+        "zh": "病历副本",
+        "en": "Medical records"
+      },
+      {
+        "zh": "患者权利",
+        "en": "Patient rights"
+      }
+    ],
+    "source": {
+      "name": "Hospital Authority — Patients’ Rights and Responsibilities",
+      "url": "https://www3.ha.org.hk/AHNH/content/patientandvisitors/patientcharter/patientcharter_e.html",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "医院管理局病人约章列明患者有权获得医疗信息、接触相关病历及寻求第二医疗意见。",
+        "en": "The HA Patients’ Charter lists rights to medical information, access to relevant records and a second medical opinion."
+      },
+      {
+        "zh": "患者或获授权代表可按资料查阅程序申请病历副本。",
+        "en": "A patient or authorized representative may request copies through the data-access process."
+      },
+      {
+        "zh": "第二意见不等于自动推翻原诊断，医疗决定仍应由患者与合资格医生讨论。",
+        "en": "A second opinion does not automatically invalidate the original diagnosis; decisions should remain between the patient and qualified clinicians."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "医院管理局病人约章列明，患者有权获知病情、诊断、预后、建议治疗、常见风险及适当替代方案，也有权接触与其病情及治疗有关的医疗资料。",
+        "en": "The HA Patients’ Charter states that patients have a right to information about their condition, diagnosis, prognosis, proposed treatment, common risks and appropriate alternatives, and access to medical information relating to their condition and treatment."
+      },
+      {
+        "zh": "病人约章亦列明患者有权接受或拒绝药物、检查或治疗，并有权寻求第二医疗意见。",
+        "en": "The Charter also recognizes the right to accept or refuse medication, investigations or treatment and the right to a second medical opinion."
+      },
+      {
+        "zh": "医院管理局医院资料副本页面说明，患者或其获授权代表可根据个人资料私隐条例提出资料查阅要求；该页面所述医院会在收到要求后40日内书面回复。",
+        "en": "An HA hospital’s medical-record copy page explains that a patient or authorized representative may make a Data Access Request under the Personal Data (Privacy) Ordinance; that hospital states it will reply in writing within 40 days of receiving the request."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "第二意见的价值在于增加理解，而不是单纯寻找一个与原医生不同的答案。患者可以先问清诊断依据、治疗目标、替代方案、风险、观察期限及哪些情况需要尽快处理。",
+        "en": "The value of a second opinion is better understanding, not simply finding a different answer from the original clinician. Ask about the basis of diagnosis, treatment goals, alternatives, risks, observation period and signs requiring prompt attention."
+      },
+      {
+        "zh": "完整资料能减少重复检查及信息遗漏，但不同医疗机构的系统并不一定互通。应按接收医生要求整理出院摘要、影像报告、化验结果、用药清单和过敏记录。",
+        "en": "Complete records can reduce repeated tests and omissions, but systems across providers may not interoperate. Organize discharge summaries, imaging reports, laboratory results, medication lists and allergy records according to the receiving clinician’s needs."
+      },
+      {
+        "zh": "家属协助申请病历时，必须确认患者授权及代表资格。医疗资料属于敏感信息，不应因亲属关系就默认可全面读取。",
+        "en": "When a family member helps request records, confirm the patient’s authorization and representative status. Medical information is sensitive and should not be assumed accessible in full merely because of a family relationship."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "先向原医疗团队索取诊断摘要、检查报告、影像资料及当前用药清单。",
+        "en": "Request a diagnostic summary, investigation reports, imaging and current medication list from the original care team."
+      },
+      {
+        "zh": "准备一页问题清单，区分诊断是否明确、治疗目的、替代方案及风险。",
+        "en": "Prepare a one-page question list separating diagnostic certainty, treatment goals, alternatives and risks."
+      },
+      {
+        "zh": "向医院核对资料查阅申请表、身份证明、授权书、费用及回复时间。",
+        "en": "Check the hospital’s data-access form, identity documents, authorization, fees and response time."
+      },
+      {
+        "zh": "由患者决定是否分享资料及分享范围；紧急症状应及时寻求医疗服务，不要等待第二意见。",
+        "en": "Let the patient decide whether and what to share; seek timely care for urgent symptoms rather than waiting for a second opinion."
+      }
+    ],
+    "related": [
+      "wealth",
+      "identity",
+      "perspectives"
+    ],
+    "topic": "international-health",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "医院管理局：病人权利与责任",
+          "en": "Hospital Authority: Patients’ rights and responsibilities"
+        },
+        "url": "https://www3.ha.org.hk/AHNH/content/patientandvisitors/patientcharter/patientcharter_e.html"
+      },
+      {
+        "kind": "link",
+        "label": {
+          "zh": "医院管理局：申请病历副本",
+          "en": "Hospital Authority: Applying for duplicate medical records"
+        },
+        "url": "https://www3.ha.org.hk/tph/content/patientandvisitors/CopiesofMedicalRecords_e.asp"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "hospital-feedback-and-complaint-pathway",
+    "channel": "health",
+    "title": {
+      "zh": "对医疗服务有疑问或意见：先分清病人查询、投诉与上诉渠道",
+      "en": "Questions or Concerns About Care: Distinguish Enquiries, Complaints and Appeals"
+    },
+    "summary": {
+      "zh": "医疗服务意见应通过对应机构的正式渠道提出。了解投诉层级、所需资料和个人资料处理方式，有助家庭清楚表达问题并保留记录。",
+      "en": "Concerns about healthcare should be raised through the provider’s formal channels. Understanding complaint stages, required information and data handling helps families communicate clearly and keep records."
+    },
+    "image": "/images/health-v2-landscape.png",
+    "tags": [
+      {
+        "zh": "医院投诉",
+        "en": "Hospital complaints"
+      },
+      {
+        "zh": "病人关系",
+        "en": "Patient relations"
+      },
+      {
+        "zh": "医疗沟通",
+        "en": "Healthcare communication"
+      }
+    ],
+    "source": {
+      "name": "Hospital Authority — Appreciation, Feedback and Complaints",
+      "url": "https://www.ha.org.hk/haho/ho/qns/appreciation_feedback_complaints-en.htm",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "医院管理局设有病人关系办公室及两层投诉处理制度。",
+        "en": "The Hospital Authority has Patient Relations Offices and a two-tier complaint-handling system."
+      },
+      {
+        "zh": "投诉应尽量具体说明事件、日期、涉及服务及希望机构回应的问题。",
+        "en": "A complaint should clearly state the event, date, service involved and questions for the provider."
+      },
+      {
+        "zh": "医疗投诉与紧急医疗处理是两回事，紧急情况应先寻求即时医疗协助。",
+        "en": "A service complaint is separate from urgent clinical care; seek immediate medical help for emergencies."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "医院管理局设有互联网意见表格，以及医院病人关系办公室和总办事处病人关系及参与部门，作为公众意见和投诉的联络点。",
+        "en": "The HA provides an online feedback form and designates hospital Patient Relations Offices and a Patient Relations and Engagement Department at headquarters as contact points."
+      },
+      {
+        "zh": "医院管理局说明其投诉制度分为第一层投诉及第二层上诉，目标是提供可接触、有效并公平公正的处理渠道。",
+        "en": "The HA describes a two-tier system consisting of a first-tier complaint and a second-tier appeal, intended to provide accessible, effective, fair and impartial handling."
+      },
+      {
+        "zh": "病人约章亦列明患者有权通过医院管理局提供的渠道提出投诉，并期望投诉得到及时和公平处理。",
+        "en": "The Patients’ Charter also recognizes the right to make a complaint through HA channels and to have it handled promptly and fairly."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "提出投诉前先确定问题属于医疗沟通、服务安排、收费解释、资料处理还是临床判断。不同问题可能需要不同部门回应。",
+        "en": "Before complaining, identify whether the issue concerns clinical communication, service arrangements, billing explanation, data handling or clinical judgment. Different issues may require different teams."
+      },
+      {
+        "zh": "有效的投诉陈述应尽量区分亲身观察、文件记录和个人推测，避免把未经确认的判断写成事实。",
+        "en": "A useful complaint separates direct observations, documentary records and personal assumptions, rather than presenting unverified interpretations as facts."
+      },
+      {
+        "zh": "投诉程序不能替代临床复诊或紧急治疗。若患者仍有症状或治疗风险，应同步与医疗团队沟通，不应等待行政处理结果。",
+        "en": "A complaint process does not replace clinical follow-up or emergency treatment. If symptoms or treatment risks remain, communicate with the care team in parallel rather than waiting for an administrative outcome."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "记录事件时间、地点、服务单位、涉及人员及当时沟通内容。",
+        "en": "Record the time, place, service unit, people involved and communications at the time."
+      },
+      {
+        "zh": "准备相关预约记录、收费单、书面回复及经授权可提供的医疗文件。",
+        "en": "Prepare appointment records, bills, written replies and medical documents that may lawfully be shared."
+      },
+      {
+        "zh": "先通过医院指定病人关系渠道提出具体问题，并保存提交确认。",
+        "en": "Raise specific questions through the hospital’s designated Patient Relations channel and keep the submission confirmation."
+      },
+      {
+        "zh": "如对第一层处理结果不满意，查阅机构公布的第二层上诉条件和时限。",
+        "en": "If dissatisfied with the first-tier outcome, check the institution’s published second-tier appeal conditions and time limits."
+      }
+    ],
+    "related": [
+      "identity",
+      "wealth",
+      "perspectives"
+    ],
+    "topic": "international-health",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "医院管理局：意见、反馈及投诉",
+          "en": "Hospital Authority: Appreciation, feedback and complaints"
+        },
+        "url": "https://www.ha.org.hk/haho/ho/qns/appreciation_feedback_complaints-en.htm"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
+  },
+  {
+    "slug": "school-ai-governance-student-data",
+    "channel": "perspectives",
+    "title": {
+      "zh": "学校引入AI工具前：先建立学生资料治理与供应商审查机制",
+      "en": "Before Schools Adopt AI Tools: Establish Student-data Governance and Vendor Review"
+    },
+    "summary": {
+      "zh": "AI可以协助教学与行政，但学校在采购和使用工具前，应先识别所需数据、评估供应商、设定访问权限并保留人工监督。",
+      "en": "AI can support teaching and administration, but schools should identify necessary data, assess vendors, set access controls and retain human oversight before adopting tools."
+    },
+    "image": "/images/identity-v3/identity-world.png",
+    "tags": [
+      {
+        "zh": "学校AI治理",
+        "en": "School AI governance"
+      },
+      {
+        "zh": "学生资料",
+        "en": "Student data"
+      },
+      {
+        "zh": "私隐保护",
+        "en": "Privacy protection"
+      }
+    ],
+    "source": {
+      "name": "PCPD and Digital Policy Office — Safeguarding Personal Data AI Sandbox for Schools",
+      "url": "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260901.html",
+      "checkedAt": "2026-12-24"
+    },
+    "keyPoints": [
+      {
+        "zh": "学校使用AI应先判断是否真的需要个人资料，能用匿名或去识别资料时应优先考虑。",
+        "en": "Schools should first assess whether personal data is necessary and prefer anonymous or de-identified data where feasible."
+      },
+      {
+        "zh": "供应商审查应涵盖资料用途、保存地点、访问权限、安全措施和删除机制。",
+        "en": "Vendor review should cover data purposes, storage locations, access controls, security measures and deletion processes."
+      },
+      {
+        "zh": "AI输出应由教师或适当人员复核，不能自动取代专业判断。",
+        "en": "AI outputs should be reviewed by teachers or appropriate staff and should not automatically replace professional judgment."
+      }
+    ],
+    "facts": [
+      {
+        "zh": "香港个人资料私隐专员公署与数字政策办公室于2026年7月为中小学推出保障个人资料AI沙盒，协助学校在推动AI应用时处理个人资料保障及治理问题。",
+        "en": "Hong Kong’s PCPD and Digital Policy Office launched the Safeguarding Personal Data AI Sandbox for primary and secondary schools in July 2026 to support privacy and governance as schools adopt AI."
+      },
+      {
+        "zh": "2026年9月的官方说明指出，沙盒涵盖私隐保护、AI治理框架、技术应用及信息安全考虑，并向教育界介绍申请要求和评估准则。",
+        "en": "The official September 2026 update says the sandbox covers privacy protection, AI governance frameworks, technical adoption and information-security considerations, and introduces application requirements and assessment criteria to the education sector."
+      },
+      {
+        "zh": "PCPD的教育场景建议指出，学校在为教学工具准备资料时，应考虑学生姓名、班别和班号等个人资料是否真的为工具定制所必需。",
+        "en": "PCPD education-sector recommendations note that when preparing data for teaching tools, schools should consider whether personal data such as student names, classes and class numbers is actually necessary for customization."
+      }
+    ],
+    "analysis": [
+      {
+        "zh": "学校采购AI工具不应只比较功能和价格。还应明确学校、供应商及云服务商各自处理资料的角色、资料用途、保存期限、跨境传输、分包商和事件通报责任。",
+        "en": "Schools should not compare AI tools only by features and price. They should clarify the roles of the school, vendor and cloud provider, including purposes, retention, cross-border transfers, subprocessors and incident notification responsibilities."
+      },
+      {
+        "zh": "教师上传作业、学生档案或内部教材前，应确认工具是否会将输入用于模型训练、是否允许关闭训练、谁可查看资料，以及资料如何删除。",
+        "en": "Before teachers upload assignments, student records or internal materials, they should confirm whether inputs are used for model training, whether training can be disabled, who can access data and how it can be deleted."
+      },
+      {
+        "zh": "AI适合协助生成练习、整理资料和提供初步反馈，但对学生能力、纪律、升学或特殊教育需要的重大判断，应保留人工复核、解释和申诉机制。",
+        "en": "AI may help generate exercises, organize information and provide preliminary feedback, but consequential judgments about student ability, discipline, admissions or special educational needs should retain human review, explanation and appeal mechanisms."
+      }
+    ],
+    "actions": [
+      {
+        "zh": "建立AI工具清单，记录用途、供应商、数据类别、使用部门和责任人。",
+        "en": "Create an AI-tool register recording purpose, vendor, data categories, department and accountable owner."
+      },
+      {
+        "zh": "开展资料最小化评估，删除不必要的姓名、学号、班别和可识别附件。",
+        "en": "Conduct data-minimization reviews and remove unnecessary names, student numbers, class identifiers and identifiable attachments."
+      },
+      {
+        "zh": "在采购及续约前审核数据处理条款、安全测试、分包商、保存地点和删除证明。",
+        "en": "Review data-processing terms, security testing, subprocessors, storage locations and deletion evidence before procurement and renewal."
+      },
+      {
+        "zh": "为教师和学生制定可理解的使用规则，说明哪些任务可用AI、哪些决定必须由人负责。",
+        "en": "Create understandable rules for teachers and students explaining which tasks may use AI and which decisions must remain human-led."
+      }
+    ],
+    "related": [
+      "education",
+      "identity",
+      "health",
+      "wealth"
+    ],
+    "topic": "identity-global",
+    "contentBlocks": [
+      {
+        "kind": "link",
+        "label": {
+          "zh": "PCPD：学校个人资料AI沙盒",
+          "en": "PCPD: Safeguarding Personal Data AI Sandbox for Schools"
+        },
+        "url": "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260901.html"
+      },
+      {
+        "kind": "link",
+        "label": {
+          "zh": "PCPD：人工智能私隐保障专题",
+          "en": "PCPD: Artificial intelligence and privacy protection"
+        },
+        "url": "https://www.pcpd.org.hk/english/artificial_intelligence/index.html"
+      }
+    ],
+    "status": "editorial-preview",
+    "author": {
+      "zh": "鳳啟洞察編輯部",
+      "en": "Phoenix Insights Editorial Desk"
+    },
+    "reviewer": null,
+    "publishedAt": null,
+    "updatedAt": null
   }
 ];
 
