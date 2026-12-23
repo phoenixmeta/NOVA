@@ -426,7 +426,8 @@ export const articles: Article[] = [
     topic: "identity-global",
     contentBlocks: [
       { kind: "quote", text: bi("让AI整理信息，不让AI替家庭承担责任。", "Let AI organize information; do not let it assume the family’s responsibility.") },
-      { kind: "link", label: bi("私隐专员公署：儿童网上私隐资料", "PCPD: Children’s online privacy guidance"), url: "https://www.pcpd.org.hk/english/resources_centre/publications/files/guidance_children_e.pdf" }
+      { kind: "link", label: bi("私隐专员公署：儿童网上私隐资料指引", "PCPD: Online privacy guidance for children"), url: "https://www.pcpd.org.hk/english/resources_centre/publications/files/guidance_children_e.pdf" },
+      { kind: "link", label: bi("私隐专员公署：AI迷城历险记发布说明", "PCPD: Announcement of Adventure in the AI Labyrinth"), url: "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260317.html" }
     ],
     status: "editorial-preview", author: editorialAuthor, reviewer: null, publishedAt: null, updatedAt: null
   }
