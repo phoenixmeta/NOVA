@@ -238,3 +238,89 @@ export function WealthTools({
   );
 }
 
+export function WealthConsultation({ locale }: { locale: "zh" | "en" }) {
+  const zh = locale === "zh",
+    t = (a: string, b: string) => (zh ? a : b);
+  const [direction, setDirection] = useState(""),
+    [ready, setReady] = useState(false);
+  return (
+    <div className={styles.consultationCard} data-testid="wealth-consultation">
+      <label htmlFor="wealth-direction">
+        {t("希望讨论的方向", "What would you like to discuss?")}
+      </label>
+      <select
+        id="wealth-direction"
+        value={direction}
+        onChange={(e) => {
+          setDirection(e.target.value);
+          setReady(false);
+        }}
+      >
+        <option value="">
+          {t("请选择一个规划方向", "Choose a planning direction")}
+        </option>
+        {[
+          ["goals", "家庭目标与年度规划", "Family goals & annual planning"],
+          [
+            "structure",
+            "资产结构与风险管理",
+            "Asset structure & risk management",
+          ],
+          [
+            "protection",
+            "家庭保障与长期安排",
+            "Protection & long-term arrangements",
+          ],
+          ["legacy", "家族传承与资料连续", "Legacy & information continuity"],
+          [
+            "cross-border",
+            "跨境资源与全球布局",
+            "Cross-border & global planning",
+          ],
+        ].map(([id, a, b]) => (
+          <option value={id} key={id}>
+            {t(a, b)}
+          </option>
+        ))}
+      </select>
+      <button
+        className={styles.primary}
+        type="button"
+        disabled={!direction}
+        onClick={() => setReady(true)}
+      >
+        {t("整理咨询准备", "Prepare your conversation")}
+        <ArrowRight size={16} />
+      </button>
+      <p className={styles.footnote}>
+        {t(
+          "预约渠道尚未开放。本页仅整理咨询方向，不发送申请或预留时段。",
+          "Booking is not yet available. This page helps prepare your direction; it does not send a request or reserve a time.",
+        )}
+      </p>
+      {ready && (
+        <div role="status" className={styles.prepared}>
+          <Check size={20} />
+          <p>
+            {t(
+              "已整理咨询方向。请准备家庭目标、相关地区及希望了解的问题，无需提供红线资料。尚未发送咨询或确认预约。",
+              "Your direction is ready. Prepare your goals, relevant regions and questions, without sensitive records. No enquiry has been sent or appointment confirmed.",
+            )}
+          </p>
+        </div>
+      )}
+      {(direction || ready) && (
+        <button
+          className={styles.clear}
+          type="button"
+          onClick={() => {
+            setDirection("");
+            setReady(false);
+          }}
+        >
+          {t("清空选择", "Clear selection")}
+        </button>
+      )}
+    </div>
+  );
+}

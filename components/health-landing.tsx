@@ -1,6 +1,7 @@
 import Link from "@/components/public-link";
 import { Globe2, Leaf, ShieldCheck, UsersRound } from "lucide-react";
 import { SiteFooter, SiteHeader } from "./v5-site";
+import { HealthConsultation } from "./health-consultation";
 import { healthPreviewEnabled } from "@/lib/health-compass-gate";
 import {
   familyStages,
@@ -187,7 +188,7 @@ export function HealthLanding({ locale }: { locale: "zh" | "en" }) {
 
       <section className={styles.contactSection} id="consultation" aria-labelledby="consultation-title"><div className={`${styles.section} ${styles.wrap} ${styles.contact}`}>
         <div>{heading("13", "咨询准备", "PREPARE A CONVERSATION", ["专业连接，安心同行。", "Expert connections. Thoughtful support."], "consultation-title")}<p>{t(["从一次清晰的沟通开始，了解适合家庭的协调支持。", "Start with a clear conversation about the coordination your family needs."])}</p><p className={styles.micro}>{t(["您可直接联系顾问。本地准备清单不接收医疗资料或提交预约。", "You can contact an adviser directly. The preparation checklist stays on this page."])}</p></div>
-        
+        <HealthConsultation locale={locale} />
       </div><div className={styles.wrap}></div></section>
     </main>
     <SiteFooter locale={locale} appearance="v3" consultationPath="/health#consultation" localized />

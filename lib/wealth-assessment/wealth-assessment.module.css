@@ -1,0 +1,332 @@
+.assessment {
+  --wealth-ink: #25313a;
+  --wealth-muted: #64727b;
+  --wealth-border: #d7ddd9;
+  --wealth-paper: #fbfaf7;
+  --wealth-panel: #ffffff;
+  --wealth-accent: #a37243;
+  --wealth-accent-soft: #f2e8dc;
+  box-sizing: border-box;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: var(--wealth-ink);
+  background: var(--wealth-paper);
+  font-family: "Inter", "Noto Sans", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.assessment *,
+.assessment *::before,
+.assessment *::after {
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--wealth-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.title {
+  max-width: 42rem;
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.lede {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: var(--wealth-muted);
+  font-size: 1.05rem;
+}
+
+.notice,
+.withdrawn,
+.error {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--wealth-border);
+  border-radius: 0.8rem;
+  background: var(--wealth-panel);
+}
+
+.notice {
+  background: var(--wealth-accent-soft);
+}
+
+.withdrawn {
+  border-color: #bc8e8e;
+  background: #fff7f7;
+}
+
+.error {
+  border-color: #c98b8b;
+  background: #fff4f4;
+  color: #7d2525;
+}
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  border: 0;
+}
+
+.dimension {
+  min-height: 7rem;
+  padding: 1rem;
+  border: 1px solid var(--wealth-border);
+  border-radius: 0.75rem;
+  background: var(--wealth-panel);
+}
+
+.dimensionCode {
+  color: var(--wealth-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dimension h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.dimension p {
+  margin: 0.45rem 0 0;
+  color: var(--wealth-muted);
+  font-size: 0.82rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--wealth-border);
+  border-radius: 0.85rem;
+  background: var(--wealth-panel);
+}
+
+.fieldset legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.fieldsetHint {
+  margin: 0 0 1rem;
+  color: var(--wealth-muted);
+  font-size: 0.9rem;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.option {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+  font-size: 0.88rem;
+}
+
+.option input {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+}
+
+.field small {
+  color: var(--wealth-muted);
+  font-size: 0.78rem;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #aab5b2;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--wealth-ink);
+  font: inherit;
+}
+
+.input:focus,
+.select:focus,
+.button:focus-visible {
+  outline: 3px solid rgba(163, 114, 67, 0.3);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.button {
+  min-height: 2.8rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--wealth-accent);
+  border-radius: 999px;
+  background: var(--wealth-accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.buttonSecondary {
+  background: transparent;
+  color: var(--wealth-accent);
+}
+
+.buttonDanger {
+  border-color: #a14d4d;
+  background: transparent;
+  color: #8c3030;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.results h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.metric {
+  min-height: 7.25rem;
+  padding: 1rem;
+  border: 1px solid var(--wealth-border);
+  border-radius: 0.75rem;
+  background: var(--wealth-panel);
+}
+
+.metricLabel {
+  display: block;
+  color: var(--wealth-muted);
+  font-size: 0.82rem;
+}
+
+.metricValue {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.metricNote {
+  margin: 0.35rem 0 0;
+  color: var(--wealth-muted);
+  font-size: 0.8rem;
+}
+
+.footnote {
+  margin: 0;
+  color: var(--wealth-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 36rem) {
+  .assessment {
+    padding: 1rem;
+  }
+
+  .fieldset {
+    padding: 0.9rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+.reportScenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1rem;
+}
+
+.reportScenarios h4 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.reportScenarios h5 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.reportMetrics {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.reportMetrics div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--wealth-border);
+}
+
+.reportMetrics dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.reportTitle {
+  margin: 0;
+  font-size: 1.25rem;
+}

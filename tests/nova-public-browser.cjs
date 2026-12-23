@@ -1,0 +1,106 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium }=require(process.env.NOVA_PLAYWRIGHT_MODULE || 'playwright');
+const pairs = require('../lib/public-routes.json');
+const port = process.env.NOVA_TEST_PORT || '3334';
+const origin = `http://127.0.0.1:${port}`;
+const mapping=new Map(Object.entries(pairs).flatMap(([zh,en])=>[[zh,en],[en,zh]]));
+const routes=[...mapping.keys()].filter(p=>!p.endsWith('.xml'));
+const widths=[320,390,768,1440];
+const sheet=[];
+(async () => {
+  const browser=await chromium.launch({executablePath:process.env.NOVA_CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']});
+  try {
+    const combinations=routes;
+    let next=0;
+    await Promise.all(Array.from({length:8},async()=>{
+      const page=await browser.newPage();
+      await page.route(url=>url.origin!==origin,route=>route.abort());
+      let errors=[];
+      page.on('pageerror',err=>errors.push(err.message));
+      await page.setDefaultTimeout(15000);
+      for(;;) {
+        const t=combinations[next++];
+        if(!t) break;
+        const route=t;
+        let width=1440;
+        errors=[];
+        try {
+          await page.setViewportSize({width,height:900});
+          const response=await page.goto(origin+route,{waitUntil:'load'});
+          const info=await page.evaluate(()=>{
+            const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);
+            const links=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
+            const images=[...document.images].map(x=>x.getAttribute('src')).filter(x=>x?.startsWith('/'));
+            const header=document.querySelector('header');
+            return {title:document.title,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,robots:document.querySelector('meta[name="robots"]')?.content??'',ids,links,images,logo:!!header?.querySelector('img.brand-asset')};
+          });
+          const issues=[];
+          if(response?.status()!==200)issues.push('http '+response?.status());
+          if(info.lang!==(route.startsWith('/zh')?'zh-Hans':'en'))issues.push('language');
+          if(!info.title||!info.h1)issues.push('title/h1');
+          if(!info.robots.includes('noindex'))issues.push('noindex');
+          if(!info.logo)issues.push('header logo absent');
+          if(!info.links.includes(mapping.get(route)))issues.push('locale counterpart');
+
+          if(errors.length)issues.push(...errors);
+          for (width of widths) {
+            await page.setViewportSize({width,height:900});
+            const size = await page.evaluate(() => document.documentElement.scrollWidth);
+            const viewportIssues = [...issues];
+            if(size>width+2) viewportIssues.push('overflow '+size);
+            if (!route.slice(3)) {
+              const mobile = await page.locator("header details").isVisible();
+              const nav = page.locator(mobile ? "header details nav" : "header .desktop-nav");
+              if (mobile) await page.locator("header details summary").click();
+              for(const segment of ['education','identity','health','wealth','insights']) {
+                if (!await nav.locator(`a[href="${route}/${segment}"]`).isVisible()) viewportIssues.push('missing nav '+segment);
+              }
+              if (mobile) await page.locator("header details summary").click();
+            }
+            sheet.push({...info,width,route,status:response?.status(),layoutWidth:size,issues:viewportIssues});
+          }
+          if(next%24===0) console.error('page checks so far',sheet.length);
+        } catch(e){for(const width of widths) if(!sheet.some(x=>x.route===route&&x.width===width)) sheet.push({width,route,issues:[String(e)]});}
+      }
+      await page.close();
+    }));
+    const byPath=new Map(sheet.filter(x=>x.width===1440).map(x=>[x.route,x]));
+    const badLinks=new Set(),badAnchors=new Set(),queryAnchors=new Set(),localImages=new Set(),extra=[];
+    for(const row of byPath.values()){
+      for(const href of row.links??[]){
+        const u=new URL(href,origin+row.route);
+        if(u.origin!==origin)continue;
+        const target=u.pathname.replace(/\/$/,'')||'/';
+        if(!byPath.has(target)&&!['/','/zh/education/academy','/en/education/academy','/zh/insights/feed.xml','/en/insights/feed.xml'].includes(target))badLinks.add(row.route+' -> '+href);
+        if(u.hash && u.search && byPath.has(target)) queryAnchors.add(u.pathname+u.search+u.hash);
+        else if(u.hash&&byPath.has(target)&&!byPath.get(target).ids?.includes(decodeURIComponent(u.hash.slice(1))))badAnchors.add(row.route+' -> '+href);
+      }
+      for(const image of row.images??[])localImages.add(image);
+    }
+    const request=await browser.newContext();
+    for(const path of queryAnchors) {
+      const u = new URL(path,origin);
+      const r = await request.request.get(u.origin+u.pathname+u.search);
+      const id=decodeURIComponent(u.hash.slice(1));
+      const html=await r.text();
+      if(r.status()!==200||!html.includes('id="'+id+'"'))badAnchors.add(path);
+    }
+    for(const href of localImages) {const r=await request.request.get(origin+href);if(r.status()!==200)extra.push({path:href,issue:'asset '+r.status()});}
+    for(const suffix of ['/api/core/v1/family-os/students','/api/customer-auth/login','/session','/login','/zh/account','/zh/corporate-os','/en/family-center','/zh/application','/zh/identity/assessment','/en/education/programmes','/zh/education/unknown','/en/insights/articles/unknown','/en/wealth/guides/unknown','/xx/about']){
+      const r=await request.request.get(origin+suffix);
+      if(r.status()!==404)extra.push({path:suffix,issue:'negative '+r.status()});
+    }
+    for(const suffix of ['/robots.txt','/sitemap.xml','/sitemap-health.xml','/sitemap-education.xml','/sitemap-guides.xml','/sitemap-insights.xml','/sitemap-programmes.xml','/sitemap-schools.xml','/sitemap-universities.xml','/zh/insights/feed.xml','/en/insights/feed.xml']){
+      const r=await request.request.get(origin+suffix);
+      if(r.status()!==200||!r.headers()['x-robots-tag']?.includes('noindex'))extra.push({path:suffix,issue:'public machine route '+r.status()});
+    }
+    const result={routeCount:routes.length,checks:sheet.length,pass:sheet.filter(x=>!x.issues.length).length,images:localImages.size,badLinks:[...badLinks].sort(),badAnchors:[...badAnchors].sort(),extra,rows:sheet.map(({ids,links,images,...row})=>row).sort((a,b)=>a.width-b.width||a.route.localeCompare(b.route))};
+    fs.writeFileSync(process.env.NOVA_BROWSER_OUTPUT||'/tmp/nova-browser.json',JSON.stringify(result,null,2));
+    console.log(JSON.stringify({...result,rows:result.rows.filter(x=>x.issues.length).slice(0,20)},null,2));
+    assert.equal(result.pass,result.checks);
+    assert.deepEqual(result.extra,[]);
+    assert.deepEqual(result.badLinks,[]);
+    assert.deepEqual(result.badAnchors,[]);
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error); process.exitCode=1;});

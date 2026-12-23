@@ -28,6 +28,7 @@ import {
 import {
   WealthExplorer,
   WealthTools,
+  WealthConsultation,
 } from "./wealth-interactions";
 import { MAIN_SITE_ORIGIN } from "@/lib/wealth-surface";
 import styles from "./wealth.module.css";
@@ -768,7 +769,7 @@ export function WealthLanding({
               )}
             </p>
           </div>
-          
+          <WealthConsultation locale={locale} />
         </div>
         <div className={styles.wrap}>
           

@@ -35,7 +35,7 @@ export const directoryGroups: readonly { title: Label; items: readonly Directory
     title: ["客户支持", "Customer Support"],
     items: [
       { label: ["联系我们", "Contact Us"], path: "/about#contact" },
-      { label: ["常见问题", "Frequently Asked Questions"], path: "/insights#family-knowledge" },
+      { label: ["常见问题", "Frequently Asked Questions"] },
       { label: ["隐私政策", "Privacy Policy"] },
       { label: ["服务条款", "Terms of Service"] },
     ],

@@ -4,6 +4,7 @@ import { Globe2, Umbrella, Signpost, UsersRound, ShieldCheck, MessagesSquare, Se
 import { SiteHeader, SiteFooter, type Locale } from "./v5-site";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
+import { IdentityConsultation } from "./identity-consultation";
 import { identityServices, identityValues, identityProcess } from "@/lib/identity-content";
 import { identityAssessmentEnabled } from "@/lib/identity-public-config";
 import styles from "./identity-landing.module.css";
@@ -64,7 +65,7 @@ export function IdentityLanding({ locale }: { locale: Locale }) {
       </div></section>
 
       <section className={`${styles.section} ${styles.consultation}`} id="consultation" aria-labelledby="consultation-title"><div className={`${styles.container} ${styles.consultationGrid}`}>
-        <div className={styles.consultationCopy}><p className={styles.eyebrow}>PREPARE FOR YOUR NEXT BEGINNING</p><h2 id="consultation-title">{zh ? <>把未来的选择，<br />从容地放在今天。</> : <>Make room today<br />for tomorrow’s choices.</>}</h2><p>{zh ? "让每个家庭看清方向，让每段成长都有支持。" : "Help every family find direction, and every stage of growth find support."}</p><p>{zh ? "从一个希望进一步了解的问题开始，先确认目标，再讨论合适的服务与下一步。" : "Start with a question you would like to understand. Clarify goals before discussing services and the next step."}</p><div className={styles.consultationBoundary}><ShieldCheck aria-hidden="true" size={22} /><p>{zh ? "您可直接联系顾问。此处的准备清单独立于身份评估报告。" : "You can contact an adviser directly. The preparation checklist is separate from your assessment report."}</p></div></div>
+        <div className={styles.consultationCopy}><p className={styles.eyebrow}>PREPARE FOR YOUR NEXT BEGINNING</p><h2 id="consultation-title">{zh ? <>把未来的选择，<br />从容地放在今天。</> : <>Make room today<br />for tomorrow’s choices.</>}</h2><p>{zh ? "让每个家庭看清方向，让每段成长都有支持。" : "Help every family find direction, and every stage of growth find support."}</p><p>{zh ? "从一个希望进一步了解的问题开始，先确认目标，再讨论合适的服务与下一步。" : "Start with a question you would like to understand. Clarify goals before discussing services and the next step."}</p><div className={styles.consultationBoundary}><ShieldCheck aria-hidden="true" size={22} /><p>{zh ? "您可直接联系顾问。此处的准备清单独立于身份评估报告。" : "You can contact an adviser directly. The preparation checklist is separate from your assessment report."}</p></div></div><IdentityConsultation locale={locale} />
       </div><div className={styles.container}></div></section>
       <aside className={styles.brandPromise} aria-label={zh ? "品牌理念" : "Brand philosophy"}><div className={styles.container}><span>{zh ? "承东方之源，启全球新程。" : "Rooted in the East. Opening a global chapter."}</span><span>For Every Beginning.</span><span>{zh ? "每一次启程，都值得更好的未来。" : "Every beginning deserves a better future."}</span></div></aside>
     </main>
