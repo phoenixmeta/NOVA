@@ -1,5 +1,7 @@
+import { HOME_ORIGIN as MAIN_ORIGIN } from "./site-origin";
 import type { Metadata } from "next";
-import { WEALTH_ORIGIN, wealthPublicPath } from "./wealth-routing";
+const wealthPublicPath = (locale: string, section: string, slug: string) =>
+  `/${[locale, "wealth", section, slug].filter(Boolean).join("/")}`;
 export function wealthMetadata(
   locale: "zh" | "en",
   title: string,
@@ -8,15 +10,15 @@ export function wealthMetadata(
   slug = "",
 ): Metadata {
   const path = wealthPublicPath(locale, section, slug),
-    url = WEALTH_ORIGIN + path;
+    url = MAIN_ORIGIN + path;
   return {
     title,
     description,
     alternates: {
       canonical: url,
       languages: {
-        "zh-CN": WEALTH_ORIGIN + wealthPublicPath("zh", section, slug),
-        en: WEALTH_ORIGIN + wealthPublicPath("en", section, slug),
+        "zh-CN": MAIN_ORIGIN + wealthPublicPath("zh", section, slug),
+        en: MAIN_ORIGIN + wealthPublicPath("en", section, slug),
       },
     },
     openGraph: {
@@ -26,7 +28,7 @@ export function wealthMetadata(
       siteName: "Phoenix Nova™ Wealth Compass",
       type: section === "guides" ? "article" : "website",
       locale: locale === "zh" ? "zh_CN" : "en_GB",
-      images: [{ url: WEALTH_ORIGIN + "/images/wealth-v3/family-harbour.png" }],
+      images: [{ url: MAIN_ORIGIN + "/images/wealth-v3/family-harbour.png" }],
     },
     robots: { index: false, follow: false, nocache: true },
   };
@@ -37,7 +39,7 @@ export function wealthJsonLd(
   section = "",
   slug = "",
 ) {
-  const url = WEALTH_ORIGIN + wealthPublicPath(locale, section, slug);
+  const url = MAIN_ORIGIN + wealthPublicPath(locale, section, slug);
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": section === "guides" ? "Article" : "WebPage",
@@ -52,8 +54,8 @@ export function wealthJsonLd(
     inLanguage: locale === "zh" ? "zh-CN" : "en",
     isPartOf: {
       "@type": "WebSite",
-      "@id": WEALTH_ORIGIN + "/#website",
-      url: WEALTH_ORIGIN,
+      "@id": MAIN_ORIGIN + "/#website",
+      url: MAIN_ORIGIN,
       name: "Phoenix Nova™ Wealth Compass",
     },
     publisher: {

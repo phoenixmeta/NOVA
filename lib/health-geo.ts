@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 export type HealthGeoLocale = "zh" | "en";
 export type LocalizedHealthText = Record<HealthGeoLocale, string>;
 /** Founder supplied hostname; HTTPS/deployment verification remains a release gate. */
-export const HEALTH_GEO_ORIGIN = "https://health.phoenixnova.com.cn";
+export const HEALTH_GEO_ORIGIN = "https://phoenixnova.com.cn";
 export type HealthRelease = { deploymentVerified: boolean; founderReleaseApproved: boolean; searchAllowed: boolean; trainingAllowed: boolean };
 export const HEALTH_PUBLISHING: Readonly<HealthRelease> = Object.freeze({ deploymentVerified: false, founderReleaseApproved: false, searchAllowed: false, trainingAllowed: false });
 export const HEALTH_PUBLISHER_ID = `${HEALTH_GEO_ORIGIN}/#phoenix-nova`;

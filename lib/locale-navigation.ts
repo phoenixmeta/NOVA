@@ -28,7 +28,5 @@ export function getCurrentLocale(path: string): SiteLocale | null {
 
 /** These routes share the same document language on the server and in the browser. */
 export function getDocumentLocale(pathname: string): SiteLocale | null {
-  if (pathname === "/zh" || pathname === "/en") return pathname === "/zh" ? "zh" : "en";
-  const match = /^\/(zh|en)\/(?:health|compass\/health|insights|about)(?:\/|$)/.exec(pathname);
-  return match ? match[1] as SiteLocale : null;
+  return getCurrentLocale(pathname);
 }

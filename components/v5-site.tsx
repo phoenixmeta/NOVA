@@ -1,3 +1,66 @@
+import { headers } from "next/headers";
+import { publicCounterpart } from "@/lib/public-route-policy";
+import { AdmissionsContent, AdmissionsShortcut } from "./admissions-public";
+import { PatternMedallion } from "./pattern-medallion";
+import { compassItems } from "@/lib/compass-public-content";
+import { healthPreviewEnabled } from "@/lib/health-compass-gate";
+const journeyData = [
+  {
+    no: "01",
+    zh: "下一代成长",
+    en: "Next Generation",
+    zhDescription: "从学习方式、课程体系到升学与职业方向，陪孩子形成可持续的成长路径。",
+    enDescription: "From learning and curricula to admissions and future direction, build a path that can keep evolving.",
+    zhDetail: "DSE、A-Level、IB、国际学校、大学规划、ASKWISE、面试与职业方向",
+    enDetail: "DSE, A-Level, IB, international schools, university planning, ASKWISE, interviews and career direction",
+  },
+  {
+    no: "02",
+    zh: "来港启程",
+    en: "Hong Kong Pathway",
+    zhDescription: "把身份路径、家庭落地与长期居住节点放在同一张行动地图上。",
+    enDescription: "Bring identity pathways, family landing and long-term residence milestones into one action map.",
+    zhDetail: "高才、优才、企业家、专才、受养人、续签、永居与落地协作",
+    enDetail: "Talent, entrepreneur, professional and dependant pathways, renewal, residence and landing coordination",
+  },
+  {
+    no: "03",
+    zh: "家庭保障",
+    en: "Family Protection",
+    zhDescription: "从真实家庭情境出发，统筹健康支持、风险保障与关键文件。",
+    enDescription: "Coordinate health support, protection needs and essential records around the family's real situation.",
+    zhDetail: "医疗协作、危疾与长期保障、理赔资料与医生预约",
+    enDetail: "Healthcare coordination, critical and long-term protection, claims records and appointments",
+  },
+  {
+    no: "04",
+    zh: "企业发展",
+    en: "Business Growth",
+    zhDescription: "让来港发展、企业运营与家庭安排不再彼此割裂。",
+    enDescription: "Connect Hong Kong business development, operations and family arrangements as one coherent journey.",
+    zhDetail: "公司设立、银行协调、周年事项、审计税务、雇员福利与企业文件",
+    enDetail: "Company setup, banking coordination, annual matters, audit and tax, employee benefits and records",
+  },
+  {
+    no: "05",
+    zh: "全球规划",
+    en: "Global Planning",
+    zhDescription: "围绕家庭目标，协调身份、教育、医疗与迁居选择。",
+    enDescription: "Coordinate identity, education, healthcare and relocation choices around the family's goals.",
+    zhDetail: "香港、大湾区与全球生活路径的综合规划",
+    enDetail: "Integrated planning across Hong Kong, the Greater Bay Area and global living pathways",
+  },
+  {
+    no: "06",
+    zh: "家族传承",
+    en: "Family Legacy",
+    zhDescription: "把财富保护、家庭共识与代际安排放进长期视野。",
+    enDescription: "Place wealth protection, family alignment and intergenerational arrangements in a long-term view.",
+    zhDetail: "财富保护、家族治理、代际安排与家办协同",
+    enDetail: "Wealth protection, family governance, intergenerational planning and family-office coordination",
+  },
+] as const;
+
 import { PublicAccountLink } from "./public-account-link";
 import { AboutTrustSections } from "./about-trust";
 import Image from "next/image";
@@ -9,7 +72,7 @@ import { HealthLocaleLink, HealthPartnerSectionLink } from "./health-locale-link
 import { localizedHref, localeRouteMap } from "@/lib/locale-navigation";
 import { wealthEntryHref } from "@/lib/wealth-surface";
 
-export const pageIds = ["about", "insights"] as const;
+export const pageIds = ["about", "admissions", "compass", "lighthouse", "services", "oriental", "insights"] as const;
 
 export type PageId = "home" | (typeof pageIds)[number];
 export type Locale = "zh" | "en";
@@ -61,7 +124,7 @@ function pick(locale: Locale, zh: string, en: string) {
   return locale === "zh" ? zh : en;
 }
 
-type SitePage = PageId | "health" | "health/family" | "identity" | "education" | "wealth";
+type SitePage = PageId | "family-center" | "health" | "health/family" | "identity" | "education" | "wealth";
 
 function hrefFor(locale: Locale, page: SitePage) {
   return localizedHref(locale, page === "home" ? "" : `/${page}`);
@@ -109,7 +172,8 @@ export async function SiteHeader({ locale, page, inverse = false, appearance = "
   const otherLocale: Locale = locale === "zh" ? "en" : "zh";
   const wealthHref = await wealthEntryHref(locale, Boolean(mainOrigin));
   const navHref = (item: (typeof primaryNavigation)[number]) => navigationHref(locale, item, wealthHref, mainOrigin);
-  const localeHref = explicitLocaleHref ?? (localePath !== undefined ? localizedHref(otherLocale, localePath) : hrefFor(otherLocale, page));
+  const pathname = (await headers()).get("x-nova-pathname") ?? "";
+  const localeHref = publicCounterpart(pathname) ?? explicitLocaleHref ?? (localePath !== undefined ? localizedHref(otherLocale, localePath) : hrefFor(otherLocale, page));
   return (
     <header className={`site-header ${inverse ? "site-header--inverse" : ""}${appearance === "v3" ? ` ${chromeStyles.header}` : ""}`}>
       <div className="site-header__inner shell">
@@ -240,4 +304,90 @@ async function AboutPage({ locale }: { locale: Locale }) {
 }
 
 
-export function V5Site({ locale }: { locale: Locale; page: PageId }) { return <AboutPage locale={locale} />; }
+async function CompassPage({ locale }: { locale: Locale }) {
+  const healthEnabled = healthPreviewEnabled();
+  const wealthHref = await wealthEntryHref(locale);
+  return (
+    <>
+
+      <PageHero locale={locale} page="compass" eyebrow="Phoenix Compass™" image="compass" title={pick(locale, "先理解家庭，\n再判断方向。", "Understand the family.\nThen find direction.")} lead={pick(locale, "不是一次性答案，而是把问题放进真实家庭情境中重新看清。", "Not a one-off answer, but a clearer view of the question inside the family's real context.")} />
+      <section className="editorial-section">
+        <div className="shell editorial-heading"><SectionIntro index="01" eyebrow="Four compasses · One center" title={pick(locale, "四个方向，一个持续跟进的中心。", "Four perspectives. One place to follow through.")} body={pick(locale,"每类罗盘保留独立的专业判断，后续资料与服务规划在同一个家庭中心管理。","Each compass keeps its professional scope; subsequent records and services are planned within the same Family Center.")} /></div>
+        <div className="shell compass-list">
+          {compassItems.map((item, index) => (
+            <article id={item.id} key={item.id}>
+              <div className="compass-list__visual"><PatternMedallion variant={item.id} size="card" /></div>
+              <span>0{index+1}</span><div><small>{item.en}</small><h2>{pick(locale, item.zh, item.en)}</h2><p>{pick(locale, item.description[0], item.description[1])}</p><div className="compass-entry-actions">
+                {item.id === "wealth" ? <>
+                  <span className="center-pill">Phoenix Wealth Compass™ · Wealth V3</span>
+                  <a className="center-text-link" href={wealthHref}>{pick(locale, "进入 Wealth V3", "Open Wealth V3")} <Arrow /></a>
+                </> : <>
+                  {item.id === "health" && <Link className="center-text-link" href={`/${locale}/health`}>{pick(locale,"了解全球健康服务","Explore Global Health Services")} <Arrow /></Link>}
+                  <span className="center-pill">{item.id==="health"?pick(locale,healthEnabled?"健康安排 · 候选体验":"健康安排体验 · 尚未开放",healthEnabled?"Health arrangements · candidate":"Health arrangements preview · not open"):pick(locale,"正式测评入口待接通","Live assessment entry not connected")}</span>
+                  {item.id==="health"&&healthEnabled?<Link className="center-text-link" prefetch={false} data-testid="health-entry" href={`/${locale}/compass/health`}>{pick(locale,"进入健康罗盘候选体验","Try Health Compass")} <Arrow /></Link>:<Link className="center-text-link" href={hrefFor(locale,item.id==="education"?"admissions":"family-center")}>{pick(locale,item.id==="education"?"已有升学目标？查看申请登记":"查看家庭中心预览",item.id==="education"?"Have an admissions goal? View intake":"Preview Family Center")} <Arrow /></Link>}
+                </>}
+              </div></div>
+              <em>{pick(locale,"后续关联：","Planned destination: ")}{pick(locale,item.next[0],item.next[1])}<br/>{pick(locale,"测评结果尚未同步","Assessment results are not synced")}</em>
+            </article>
+          ))}
+        </div>
+      </section>
+      <AdmissionsShortcut locale={locale} /><div className="shell compass-integration-note">{pick(locale,"四罗盘介绍与导航已统一，健康安排问卷已纳入受控候选体验。真实测评接驳、结果回传与账户关联尚未完成验收。身份筛选不代表获批，财富与健康内容不替代相应专业判断。","The four compass descriptions and navigation are unified, with the health-arrangements questionnaire included as a controlled candidate. Live assessment integration, result handoff and account linking are not accepted yet. Identity screening is not approval; wealth and health information does not replace professional judgement.")}</div>
+
+      <section className="quiet-cta"><div className="shell"><p>Knowledge First.</p><h2>{pick(locale, "先得到一张清晰的成长快照。", "Begin with a clear growth snapshot.")}</h2><Link className="button button--navy" href={hrefFor(locale, "lighthouse")}>{pick(locale, "继续了解成长蓝图", "Continue to the Growth Blueprint")} <Arrow /></Link></div></section>
+    </>
+  );
+}
+
+function LighthousePage({ locale }: { locale: Locale }) {
+  const steps = [
+    ["01", "Growth Snapshot", "看见优势、约束与当前方向", "See strengths, constraints and the current direction"],
+    ["02", "Pathway Fit", "理解路径与家庭条件是否匹配", "Understand whether a pathway fits the family's conditions"],
+    ["03", "Action Blueprint", "把判断转化为有先后顺序的行动", "Turn judgement into sequenced action"],
+    ["04", "Family Continuity", "把结果带入 Family OS 持续更新", "Carry the result into Family OS for continued updates"],
+  ] as const;
+  return (
+    <>
+      <PageHero locale={locale} page="lighthouse" eyebrow="Growth Blueprint" title={pick(locale, "方向被看见以后，\n下一步必须能够行动。", "Once direction is visible,\nthe next step must become actionable.")} lead={pick(locale, "成长灯塔承接 Compass 的判断，把分散信息整理成家庭可以理解、讨论与执行的行动蓝图。", "The Growth Lighthouse carries Compass insight forward, turning scattered information into a blueprint a family can understand, discuss and act on.")} />
+      <section className="blueprint-section"><div className="shell blueprint-layout">
+        <div className="blueprint-copy"><SectionIntro index="01" eyebrow="From insight to action" title={pick(locale, "一份报告的价值，\n在于改变下一步。", "A report matters only when it changes the next step.")} body={pick(locale, "V5 用“灯塔”表达方向与行动之间的连接，不新增产品线；正式产品仍是 Growth Blueprint。", "V5 uses the lighthouse as the narrative bridge between direction and action. It does not create a new product; the product remains Growth Blueprint.")} /></div>
+        <ol className="blueprint-steps">{steps.map(([no,en,zhBody,enBody]) => <li key={no}><span>{no}</span><div><strong>{en}</strong><p>{pick(locale, zhBody, enBody)}</p></div></li>)}</ol>
+      </div></section>
+      <section className="dark-cta"><div className="shell"><p>Phoenix Family OS™</p><h2>{pick(locale, "蓝图不是终点，而是长期成长的第一版。", "The blueprint is not the end. It is the first version of a family's long-term growth map.")}</h2><Link className="button button--gold" href={hrefFor(locale, "family-center")}>{pick(locale, "进入家庭中心预览", "Preview the Family Center")} <Arrow /></Link></div></section>
+    </>
+  );
+}
+
+function ServicesPage({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <PageHero locale={locale} page="services" eyebrow="Professional Services" title={pick(locale, "从家庭旅程出发，\n让专业能力协同工作。", "Start with the family journey.\nLet expertise work together.")} lead={pick(locale, "V5 将“旅程”与“能力”分开表达：前台看见家庭正在经历什么，后台由教育、身份、财富、健康与全球生活能力共同支持。", "V5 separates journeys from capabilities: families see what they are living through, while Education, Identity, Wealth, Health and Global Living work together behind the experience.")} />
+
+      <section className="services-section"><div className="shell services-list">
+        {journeyData.map((item) => <article key={item.no}><span>{item.no}</span><div><small>{item.en}</small><h2>{pick(locale, item.zh, item.en)}</h2><p>{pick(locale, item.zhDescription, item.enDescription)}</p></div><em>{pick(locale, item.zhDetail, item.enDetail)}</em></article>)}
+      </div></section>
+      <section className="capabilities-section"><div className="shell capabilities-layout"><SectionIntro index="02" eyebrow="Shared capabilities" title={pick(locale, "五种能力，支持六段旅程。", "Five capabilities supporting six journeys.")} /><div>{["Education", "Identity", "Wealth", "Health", "Global Living"].map((item,index)=><span key={item}><b>0{index+1}</b>{item}</span>)}</div></div></section>
+    </>
+  );
+}
+
+function OrientalPage({ locale }: { locale: Locale }) {
+  const collections = [["01","初羽","Beginning Feather"],["02","凤起","Phoenix Rising"],["03","山海","Mountains & Seas"],["04","锦羽","Brocade Feather"]] as const;
+  return (
+    <>
+      <PageHero locale={locale} page="oriental" eyebrow="Phoenix Oriental" image="oriental" title={pick(locale, "东方，不只被看见。\n也可以被佩戴、触摸与珍藏。", "The East is not only seen.\nIt can be worn, touched and treasured.")} lead={pick(locale, "凤启东方是相对独立的文化衍生世界。它与 Phoenix Nova™ 相连，但不与教育、身份或家庭服务混写。", "Phoenix Oriental is a distinct world of contemporary cultural objects. It connects to Phoenix Nova™, but never mixes with education, identity or family services.")} />
+      <section className="oriental-section"><div className="shell oriental-layout"><SectionIntro index="01" eyebrow="Contemporary Eastern objects" title={pick(locale, "把传统的精神，\n转译成今天愿意使用的作品。", "Translate enduring spirit\ninto objects people choose today.")} body={pick(locale, "本页只建立主站入口与世界观。完整作品、预约与非遗叙事，将在独立凤启东方网站展开。", "This page establishes only the main-site doorway and worldview. The complete collections, reservations and heritage narratives belong on the independent Phoenix Oriental site.")} /><div className="collection-index">{collections.map(([no,zh,en])=><div key={no}><span>{no}</span><h3>{pick(locale,zh,en)}</h3><p>{pick(locale,en,zh)}</p></div>)}</div></div></section>
+    </>
+  );
+}
+
+
+export function V5Site({ locale, page }: { locale: Locale; page: PageId }) {
+  const content = page === "compass" ? <CompassPage locale={locale} />
+    : page === "lighthouse" ? <LighthousePage locale={locale} />
+    : page === "services" ? <ServicesPage locale={locale} />
+    : page === "oriental" ? <OrientalPage locale={locale} />
+    : page === "admissions" ? <><SiteHeader locale={locale} page={page} /><AdmissionsContent locale={locale} /></>
+    : <AboutPage locale={locale} />;
+  return <main lang={locale === "zh" ? "zh-Hans" : "en"}>{content}<SiteFooter locale={locale} /></main>;
+}
