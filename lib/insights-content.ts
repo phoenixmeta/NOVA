@@ -2089,7 +2089,7 @@ export const faqs: { channel: ChannelId; question: Bi; answer: Bi }[] = [];
 export function searchArticles(input: { channel?: ChannelId; query?: string; tag?: string; page?: number; pageSize?: number }) {
   const q = (input.query ?? "").trim().toLocaleLowerCase();
   const tag = (input.tag ?? "").trim().toLocaleLowerCase();
-  const filtered = articles.filter(a => (!input.channel || a.channel === input.channel) && (!q || [a.title.zh, a.title.en, a.summary.zh, a.summary.en, a.channel, ...a.tags.flatMap(t => [t.zh, t.en])].some(v => v.toLocaleLowerCase().includes(q))) && (!tag || a.tags.some(t => [t.zh, t.en].some(v => v.toLocaleLowerCase() === tag))));
+  const filtered = articles.filter(a => { const searchable = [a.title.zh, a.title.en, a.summary.zh, a.summary.en, a.channel, a.topic, a.source.name.zh, a.source.name.en, ...a.tags.flatMap(t => [t.zh, t.en]), ...a.keyPoints.flatMap(t => [t.zh, t.en]), ...a.facts.flatMap(t => [t.zh, t.en]), ...a.analysis.flatMap(t => [t.zh, t.en]), ...a.actions.flatMap(t => [t.zh, t.en])]; return (!input.channel || a.channel === input.channel) && (!q || searchable.some(v => v.toLocaleLowerCase().includes(q))) && (!tag || a.tags.some(t => [t.zh, t.en].some(v => v.toLocaleLowerCase() === tag))); });
   const pageSize = Math.min(20, Math.max(1, input.pageSize ?? 5));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const page = Math.min(pages, Math.max(1, Number.isFinite(input.page) ? Math.floor(input.page!) : 1));
