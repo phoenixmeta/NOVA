@@ -7,11 +7,11 @@ export const channels: { id: ChannelId; title: Bi; subtitle: Bi; description: Bi
   { id: "education", title: { zh: "香港升学", en: "Hong Kong Education" }, subtitle: { zh: "教育洞察", en: "Education insights" }, description: { zh: "以官方申请渠道为起点，梳理不同背景家庭的升学路径。", en: "Explore admissions pathways from official sources and the questions that matter to each family." }, image: "/images/education-v3/education-hero.png" },
   { id: "identity", title: { zh: "身份政策", en: "Identity & Immigration" }, subtitle: { zh: "移居与居留", en: "Mobility & residence" }, description: { zh: "区分政策原文、申请条件与家庭规划判断。", en: "Separate official policy, eligibility and family planning considerations." }, image: "/images/identity-v3/identity-hong-kong.png" },
   { id: "wealth", title: { zh: "财富传承", en: "Wealth & Legacy" }, subtitle: { zh: "资产与保障", en: "Assets & protection" }, description: { zh: "理解监管变化，整理家庭长期保障与传承问题。", en: "Understand regulatory change and long-term family protection questions." }, image: "/images/wealth-v3/family-harbour.png" },
-  { id: "health", title: { zh: "健康与医疗", en: "Global Health" }, subtitle: { zh: "跨境与保障", en: "Cross-border care" }, description: { zh: "核对医疗机构信息、费用与患者授权边界。", en: "Check provider information, charges and patient authorization boundaries." }, image: "/images/health-v2-landscape.png" },
+  { id: "health", title: { zh: "健康与医疗", en: "Global Health" }, subtitle: { zh: "跨境与保障", en: "Cross-border care" }, description: { zh: "核对医疗机构信息、费用与患者授权边界。", en: "Check provider information, charges and patient authorization boundaries." }, image: "/images/health-v2-family-scenes.png" },
   { id: "perspectives", title: { zh: "全球视野", en: "Global Perspectives" }, subtitle: { zh: "趋势与实践", en: "Trends & practice" }, description: { zh: "把教育、身份、财富和健康放回家庭决策的同一张地图。", en: "Connect education, identity, wealth and health in one family decision map." }, image: "/images/identity-v3/identity-world.png" },
 ];
 
-export type Source = { name: string; url: string; publishedAt?: string; checkedAt: string };
+export type Source = { name: Bi; url: string; publishedAt?: string; checkedAt: string };
 export type ContentBlock =
   | { kind: "heading" | "paragraph" | "quote"; text: Bi }
   | { kind: "list"; items: Bi[] }
@@ -36,7 +36,7 @@ export const articles: Article[] = [
     summary: bi("选校之前，先厘清孩子目前的学习阶段、课程背景、家庭资格与目标入学时间。香港没有一套适用于所有学校的统一申请流程。", "Before choosing schools, clarify the learner’s current stage, curriculum, family eligibility and intended entry date. Hong Kong does not have one admissions process for every school."),
     image: "/images/education-v3/education-hero.png",
     tags: [bi("香港教育", "Hong Kong education"), bi("学校申请", "School admissions"), bi("家庭规划", "Family planning"), bi("课程选择", "Curriculum choice")],
-    source: { name: "Education Bureau — Education in Hong Kong", url: "https://internationalschools.edb.gov.hk/en/about/education-in-hk.html", checkedAt: "2026-12-24" },
+    source: { name: bi("教育局：香港教育概况", "Education Bureau: Education in Hong Kong"), url: "https://internationalschools.edb.gov.hk/en/about/education-in-hk.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("先确定学段，再比较学校；幼稚园、小学和中学的申请逻辑并不相同。", "Identify the education stage before comparing schools; kindergarten, primary and secondary admissions are not interchangeable."),
       bi("学校类别、课程体系和申请渠道必须分别核实。", "Verify school type, curriculum and application route separately."),
@@ -80,7 +80,7 @@ export const articles: Article[] = [
     summary: bi("同样持有国际课程成绩，不同大学、申请人类别和专业也可能适用不同规则。把身份类别、学历、科目、英语和专业要求分开核对，才不会走错渠道。", "The same international qualification can be assessed differently across universities, applicant categories and programmes. Check applicant status, qualification, subjects, English and programme requirements separately."),
     image: "/images/education-v3/compass-champagne.png",
     tags: [bi("Non-JUPAS", "Non-JUPAS"), bi("本科申请", "Undergraduate admissions"), bi("国际课程", "International qualifications"), bi("申请资格", "Eligibility")],
-    source: { name: "CUHK Undergraduate Admissions — Non-JUPAS General Requirements", url: "https://admission.cuhk.edu.hk/application/non-jupas/general-requirements/", checkedAt: "2026-12-24" },
+    source: { name: bi("香港中文大学本科招生：Non-JUPAS一般入学要求", "CUHK Undergraduate Admissions: Non-JUPAS General Requirements"), url: "https://admission.cuhk.edu.hk/application/non-jupas/general-requirements/", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("先确认大学如何定义本地与非本地申请人，不要只凭一张身份证判断。", "First confirm how the university defines local and non-local applicants; do not rely on an identity card alone."),
       bi("JUPAS、Non-JUPAS、国际学历直申及高考申请不是同一渠道。", "JUPAS, Non-JUPAS, direct applications with international qualifications and Gaokao routes are distinct."),
@@ -119,7 +119,7 @@ export const articles: Article[] = [
     summary: bi("副学士、高级文凭、本科高年级入学和学分转移彼此相关，却不是同一项决定。能否获录取与已修课程能否获认可，必须分别向目标院校核实。", "Associate degrees, higher diplomas, senior-year admission and credit transfer are related but separate decisions. Admission and recognition of completed study must be checked independently with the receiving institution."),
     image: "/images/education-v3/education-hero.png",
     tags: [bi("副学士", "Associate degree"), bi("高级文凭", "Higher diploma"), bi("学分转移", "Credit transfer"), bi("高年级入学", "Senior-year entry")],
-    source: { name: "Hong Kong Qualifications Framework — Credit Accumulation and Transfer", url: "https://www.hkqf.gov.hk/en/qf-cat/", checkedAt: "2026-12-24" },
+    source: { name: bi("香港资历架构：学分累积及转移", "Hong Kong Qualifications Framework: Credit Accumulation and Transfer"), url: "https://www.hkqf.gov.hk/en/qf-cat/", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("入学申请与学分转移是两道不同的审核程序。", "Admission and credit transfer are two separate assessment processes."),
       bi("学分认可通常要看学习成果、课程内容、评核和资历水平。", "Credit recognition generally depends on learning outcomes, course content, assessment and qualification level."),
@@ -162,7 +162,7 @@ export const articles: Article[] = [
     summary: bi("家庭规划常把身份证明、入境许可和居留权混为一谈。先理解法律及入境处使用的概念，再判断每位家庭成员的实际身份。", "Family planning often conflates identity documents, entry permission and residence rights. Understand the terms used by the law and Immigration Department before assessing each family member’s actual status."),
     image: "/images/identity-v3/identity-hong-kong.png",
     tags: [bi("香港身份", "Hong Kong status"), bi("逗留条件", "Conditions of stay"), bi("入境权", "Right to land"), bi("居留权", "Right of abode")],
-    source: { name: "Hong Kong Immigration Department — Meanings of Right of Abode and Other Terms", url: "https://www.immd.gov.hk/eng/services/roa/term.html", checkedAt: "2026-12-24" },
+    source: { name: bi("香港入境事务处：居留权及相关术语", "Hong Kong Immigration Department: Right of Abode and Related Terms"), url: "https://www.immd.gov.hk/eng/services/roa/term.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("签证或进入许可、逗留条件、入境权和居留权不是同一个概念。", "A visa or entry permit, conditions of stay, right to land and right of abode are not the same concept."),
       bi("居留权包含法律规定的特定权利，不应从一张证件或一次入境记录推断。", "Right of abode carries specific legal rights and should not be inferred from a single document or entry record."),
@@ -200,7 +200,7 @@ export const articles: Article[] = [
     summary: bi("受养人资格与担保人的入境类别、亲属关系、年龄及个人情况有关。申请获批后，逗留期限和工作、学习条件也可能不同。", "Dependant eligibility can depend on the sponsor’s admission category, relationship, age and individual circumstances. After approval, stay duration and work or study conditions may also differ."),
     image: "/images/identity-v3/identity-family.png",
     tags: [bi("受养人签证", "Dependant visa"), bi("家庭成员", "Family members"), bi("逗留条件", "Conditions of stay"), bi("身份规划", "Immigration planning")],
-    source: { name: "Hong Kong Immigration Department — Dependants", url: "https://www.immd.gov.hk/hks/services/visas/residence_as_dependant.html", checkedAt: "2026-12-24" },
+    source: { name: bi("香港入境事务处：受养人安排", "Hong Kong Immigration Department: Dependants"), url: "https://www.immd.gov.hk/hks/services/visas/residence_as_dependant.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("受养人安排要先看担保人的身份类别，不能只看亲属关系。", "Dependant arrangements begin with the sponsor’s status category, not relationship alone."),
       bi("不同担保类别可适用的家庭成员范围并不完全相同。", "The eligible family-member categories are not identical for every sponsor type."),
@@ -237,7 +237,7 @@ export const articles: Article[] = [
     summary: bi("教育、居住、医疗、照护和退休目标发生在不同时间。先看收入、支出、储备和期限，再讨论任何产品或投资选择。", "Education, housing, healthcare, care and retirement goals arise at different times. Review income, spending, reserves and time horizons before considering products or investments."),
     image: "/images/wealth-v3/family-harbour.png",
     tags: [bi("家庭现金流", "Family cash flow"), bi("财富规划", "Wealth planning"), bi("风险承受能力", "Risk tolerance"), bi("长期目标", "Long-term goals")],
-    source: { name: "Investor and Financial Education Council — Getting Started with a Financial Plan", url: "https://www.ifec.org.hk/web/en/moneyessentials/financial-planning/getting-started.page", checkedAt: "2026-12-24" },
+    source: { name: bi("投资者及理财教育委员会：理财规划入门", "Investor and Financial Education Council: Getting Started with a Financial Plan"), url: "https://www.ifec.org.hk/web/en/moneyessentials/financial-planning/getting-started.page", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("先写清楚家庭目标和实现时间，再讨论资金安排。", "Write down family goals and their time horizons before discussing funding arrangements."),
       bi("现金流、流动性和应急储备与长期投资目标应分开管理。", "Cash flow, liquidity and emergency reserves should be considered separately from long-term investment goals."),
@@ -275,7 +275,7 @@ export const articles: Article[] = [
     summary: bi("保费只是保单的一部分。投保前要理解需要披露的事实、保障定义、除外责任、等待期、续保条件和索赔文件。", "Premiums are only one part of an insurance policy. Before applying, understand disclosure duties, coverage definitions, exclusions, waiting periods, renewal terms and claim documents."),
     image: "/images/wealth-v3/family-harbour.png",
     tags: [bi("保险保障", "Insurance protection"), bi("保单阅读", "Policy review"), bi("风险管理", "Risk management"), bi("家庭财务", "Family finances")],
-    source: { name: "Insurance Authority — The importance of disclosing all material facts", url: "https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_04_03.html", checkedAt: "2026-12-24" },
+    source: { name: bi("保险业监管局：披露所有重要事实", "Insurance Authority: Disclosure of Material Facts"), url: "https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_04_03.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("投保资料应真实、完整；重要事实的披露责任不能忽略。", "Application information should be truthful and complete; disclosure of material facts matters."),
       bi("保障范围要看保单定义和条款，不能只看产品名称或宣传摘要。", "Coverage depends on policy definitions and wording, not just product names or marketing summaries."),
@@ -318,7 +318,7 @@ export const articles: Article[] = [
     summary: bi("跨境就医时，连续、准确的病历有助医疗人员了解既往情况。香港 eHealth 已提供指定跨境健康记录功能，但资料分享仍须由个人按程序授权。", "Continuity and accuracy of medical records can help clinicians understand a patient’s history during cross-boundary care. Hong Kong eHealth provides a designated cross-boundary record function, with sharing subject to the user’s authorization process."),
     image: "/images/health-v2-landscape.png",
     tags: [bi("跨境医疗", "Cross-boundary healthcare"), bi("电子健康纪录", "Electronic health records"), bi("患者授权", "Patient authorization"), bi("家庭健康", "Family health")],
-    source: { name: "eHealth — Cross-boundary Health Record and Personal Folder functions", url: "https://www.ehealth.gov.hk/en/whats-new/ehealth-news/202603/cross-boundary-health-record-sharing.html", publishedAt: "2026-03", checkedAt: "2026-12-24" },
+    source: { name: bi("医健通：跨境健康纪录及个人资料夹功能", "eHealth: Cross-boundary Health Record and Personal Folder Functions"), url: "https://www.ehealth.gov.hk/en/whats-new/ehealth-news/202603/cross-boundary-health-record-sharing.html", publishedAt: "2026-03", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("跨境就医前，先确认目标医疗机构是否属于指定及认可范围。", "Before cross-boundary care, confirm whether the destination provider is designated and recognised."),
       bi("eHealth 的跨境功能需要用户按程序提出申请及授权。", "The eHealth cross-boundary function requires the user to apply and authorize sharing through the prescribed process."),
@@ -356,7 +356,7 @@ export const articles: Article[] = [
     summary: bi("公营、私营及跨境医疗各有不同服务安排。家庭应先确认临床需要、机构资质、费用、保险、转介和资料授权，再决定下一步。", "Public, private and cross-boundary healthcare have different service arrangements. Clarify clinical needs, provider credentials, costs, insurance, referrals and data authorization before proceeding."),
     image: "/images/health-v2-landscape.png",
     tags: [bi("医疗服务", "Healthcare services"), bi("医疗协调", "Care coordination"), bi("机构核验", "Provider verification"), bi("保险", "Insurance")],
-    source: { name: "Hong Kong Talent Engage — Healthcare System in Hong Kong", url: "https://www.hkengage.gov.hk/en/essentials/basics/healthcare", checkedAt: "2026-12-24" },
+    source: { name: bi("香港人才服务办公室：香港医疗系统", "Hong Kong Talent Engage: Healthcare System in Hong Kong"), url: "https://www.hkengage.gov.hk/en/essentials/basics/healthcare", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("先区分临床诊断治疗与非临床预约、语言和行程协调。", "Separate clinical diagnosis and treatment from non-clinical appointment, language and travel coordination."),
       bi("公开收录不代表机构与服务已经核验或建立合作。", "A public listing does not mean a provider or service has been verified or partnered."),
@@ -399,7 +399,7 @@ export const articles: Article[] = [
     summary: bi("AI可以协助整理问题、比较公开资料和形成待办清单，但不应成为家庭身份、教育、医疗或财富决定的最终权威。", "AI can help organize questions, compare public information and prepare checklists, but it should not become the final authority for family identity, education, healthcare or wealth decisions."),
     image: "/images/identity-v3/identity-world.png",
     tags: [bi("人工智能", "Artificial intelligence"), bi("家庭决策", "Family decisions"), bi("儿童私隐", "Children’s privacy"), bi("资料安全", "Data protection")],
-    source: { name: "PCPD — Adventure in the AI Labyrinth: Privacy and Safe Use of AI for Primary Students", url: "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260317.html", publishedAt: "2026-03-17", checkedAt: "2026-12-24" },
+    source: { name: bi("个人资料私隐专员公署：AI迷城历险记及小学生安全使用AI", "PCPD: Adventure in the AI Labyrinth — Privacy and Safe AI Use for Primary Students"), url: "https://www.pcpd.org.hk/english/news_events/media_statements/press_20260317.html", publishedAt: "2026-03-17", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("不要把身份证、护照、病历、成绩单、账号或完整家庭资料上传到未经批准的AI工具。", "Do not upload identity documents, passports, medical records, transcripts, account details or complete family profiles to unapproved AI tools."),
       bi("输入资料越少，越容易控制用途和披露风险。", "The less information entered, the easier it is to control purpose and disclosure risks."),
@@ -1637,7 +1637,7 @@ export const articles: Article[] = [
     summary: bi("豆包在识别到联网搜索意图或用户主动选择AI搜索时，会检索第三方网页公开来源，并在回答上方展示来源。但公开协议没有公布一套可供网站运营者操控的固定排名公式。", "When Doubao detects search intent or the user selects AI Search, it searches public information from third-party webpages and displays sources above the answer. Its public terms do not disclose a fixed ranking formula that website owners can control."),
     image: "/images/identity-v3/identity-world.png",
     tags: [bi("豆包搜索", "Doubao Search"), bi("GEO", "GEO"), bi("AI引用", "AI citations"), bi("内容可信度", "Content trust")],
-    source: { name: "豆包用户协议（2026年9月17日生效）", url: "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/terms.html", publishedAt: "2026-09-17", checkedAt: "2026-12-24" },
+    source: { name: bi("豆包用户协议（2026年9月17日生效）", "Doubao User Agreement (effective 17 September 2026)"), url: "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/terms.html", publishedAt: "2026-09-17", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("官方用户协议确认：联网搜索会检索第三方网页公开来源，并在回答上方显示来源。", "Doubao’s public terms confirm that web search retrieves public information from third-party webpages and displays sources above the answer."),
       bi("协议同时提醒：即使展示来源，模型整合后的答案仍可能不准确，来源展示不代表平台背书。", "The terms also warn that answers synthesized from sources may still be inaccurate; displaying a source is not an endorsement."),
@@ -1681,7 +1681,7 @@ export const articles: Article[] = [
     summary: bi("GEO不是把关键词重复得更多，而是让页面能准确回答一个具体问题，并让读者和检索系统找到事实依据、适用范围、例外及更新时间。", "GEO is not about repeating keywords more often. It is about answering a specific question accurately and making the evidence, scope, exceptions and update date easy to find."),
     image: "/images/identity-v3/identity-world.png",
     tags: [bi("生成式引擎优化", "Generative Engine Optimization"), bi("内容架构", "Content architecture"), bi("结构化答案", "Answer structure"), bi("权威来源", "Authoritative sources")],
-    source: { name: "《软件学报》：中文生成式引擎优化", url: "https://rjxb.alljournals.cn/jos/article/abstract/7771", publishedAt: "2026-11-02", checkedAt: "2026-12-24" },
+    source: { name: bi("《软件学报》：中文生成式引擎优化", "Journal of Software: Chinese Generative Engine Optimization"), url: "https://rjxb.alljournals.cn/jos/article/abstract/7771", publishedAt: "2026-11-02", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("一页内容最好解决一个主要问题，标题、摘要和正文使用一致的实体名称。", "A page should solve one primary problem, with consistent entity names across its title, summary and body."),
       bi("先给简明结论，再解释条件、证据、例外和下一步。", "Give a concise answer first, then explain conditions, evidence, exceptions and next steps."),
@@ -1726,7 +1726,7 @@ export const articles: Article[] = [
     summary: bi("不要只问文章有没有被豆包提到。更有用的评估方式，是固定问题集，分别记录品牌是否出现、官网是否被引用、事实是否准确、答案是否过时，以及用户能否继续完成有效咨询。", "Do not measure success only by whether Doubao mentions an article. A more useful approach is to use a fixed query set and track brand mentions, website citations, factual accuracy, outdated answers and meaningful follow-up enquiries."),
     image: "/images/identity-v3/identity-world.png",
     tags: [bi("GEO效果评估", "GEO measurement"), bi("来源可见度", "Source visibility"), bi("品牌提及", "Brand mentions"), bi("内容审计", "Content audit")],
-    source: { name: "《软件学报》：中文生成式引擎优化", url: "https://rjxb.alljournals.cn/jos/article/abstract/7771", publishedAt: "2026-11-02", checkedAt: "2026-12-24" },
+    source: { name: bi("《软件学报》：中文生成式引擎优化", "Journal of Software: Chinese Generative Engine Optimization"), url: "https://rjxb.alljournals.cn/jos/article/abstract/7771", publishedAt: "2026-11-02", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("同一组问题要定期重复测试，才可以比较不同时间的答案变化。", "Repeat the same query set regularly to compare answer changes over time."),
       bi("分别记录品牌提及、官网来源引用、第三方来源引用和事实准确性。", "Track brand mentions, official-site citations, third-party citations and factual accuracy separately."),
@@ -1772,7 +1772,7 @@ export const articles: Article[] = [
     summary: bi("香港身份证、居留身份、签证类别和大学的本地／非本地申请分类不是同一概念。部分大学会看受养人签证首次获批时的年龄，但必须逐校核对当年招生定义。", "A Hong Kong identity card, residence status, visa category and a university’s local/non-local applicant classification are not the same thing. Some universities consider the age when a dependant visa was first granted, but the current definition must be checked institution by institution."),
     image: "/images/education-v3/compass-champagne.png",
     tags: [bi("本地生资格", "Local applicant status"), bi("非本地生", "Non-local applicant"), bi("受养人签证", "Dependant visa"), bi("大学申请", "University admissions")],
-    source: { name: "香港理工大学：2027年非本地申请人定义", url: "https://www.polyu.edu.hk/study/ug/admissions/jee/definition-of-non-local-applicants", publishedAt: "2027 Entry", checkedAt: "2026-12-24" },
+    source: { name: bi("香港理工大学：2027年非本地申请人定义", "The Hong Kong Polytechnic University: Definition of Non-local Applicants for 2027"), url: "https://www.polyu.edu.hk/study/ug/admissions/jee/definition-of-non-local-applicants", publishedAt: "2027 Entry", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("大学的本地／非本地分类会影响申请渠道、学额及学费，不能只凭香港身份证推断。", "University local/non-local classification can affect admissions route, places and tuition; it should not be inferred from a Hong Kong identity card alone."),
       bi("理工大学2027年内地应届高考生说明，把首次获发受养人签证时未满18岁与已满18岁的情况作出区分。", "PolyU’s 2027 mainland Gaokao guidance distinguishes dependants whose visa was first issued before age 18 from those first issued at age 18 or above."),
@@ -1815,7 +1815,7 @@ export const articles: Article[] = [
     summary: bi("IB、A-Level、SAT、澳洲ATAR、加拿大OSSD等学历可以成为香港本科申请依据，但大学会分别审查申请人类别、学历认可、科目组合、英语和课程附加要求。", "IB, A-Level, SAT, Australian ATAR, Canadian OSSD and other qualifications may support Hong Kong undergraduate applications, but universities separately assess applicant category, qualification recognition, subject combinations, English and programme-specific requirements."),
     image: "/images/education-v3/education-hero.png",
     tags: [bi("2027本科申请", "2027 undergraduate entry"), bi("IB", "IB"), bi("A-Level", "A-Level"), bi("国际学历", "International qualifications")],
-    source: { name: "香港中文大学：Non-JUPAS一般入学要求", url: "https://admission.cuhk.edu.hk/application/non-jupas/general-requirements/", checkedAt: "2026-12-24" },
+    source: { name: bi("香港中文大学：Non-JUPAS一般入学要求", "The Chinese University of Hong Kong: Non-JUPAS General Requirements"), url: "https://admission.cuhk.edu.hk/application/non-jupas/general-requirements/", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("先确定申请人属于本地Non-JUPAS、非本地国际学历直申还是其他申请类别。", "First identify whether the applicant belongs to local Non-JUPAS, non-local international qualifications or another route."),
       bi("一般入学要求、英语要求和课程指定要求是三项不同检查。", "General entrance requirements, English requirements and programme-specific requirements are three separate checks."),
@@ -1861,7 +1861,7 @@ export const articles: Article[] = [
     summary: bi("教大高年级入学安排针对符合条件的认可副学士／高级文凭学生或毕业生。该校说明，高年级入学已包含最多60学分的转移，入学后不能再就同一入学资历重复申请个别科目学分转移。", "EdUHK senior-year admission is for eligible students or graduates of recognized associate-degree or higher-diploma programmes. The University states that senior-year entry already includes up to 60 credit points, so applicants cannot claim a second transfer of individual courses based on the same entry qualification."),
     image: "/images/education-v3/compass-champagne.png",
     tags: [bi("副学士升学", "Associate-degree progression"), bi("高级文凭", "Higher Diploma"), bi("高年级入学", "Senior-year entry"), bi("学分转移", "Credit transfer")],
-    source: { name: "香港教育大学：非联招高年级入学FAQ", url: "https://www.apply.eduhk.hk/ug/zh-hans/faq_senioryear", checkedAt: "2026-12-24" },
+    source: { name: bi("香港教育大学：非联招高年级入学常见问题", "The Education University of Hong Kong: Non-JUPAS Senior-year Admissions FAQs"), url: "https://www.apply.eduhk.hk/ug/zh-hans/faq_senioryear", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("高年级入学不是所有本科课程都开放，必须先查目标课程是否提供高年级学额。", "Senior-year entry is not available in every undergraduate programme; first check whether the target programme offers senior-year places."),
       bi("教大说明高年级入学最多已包含60学分转移，不能再就同一资历重复申请个别科目转移。", "EdUHK states that senior-year admission may already include up to 60 credit points, so individual course transfer cannot be claimed again on the same qualification."),
@@ -1907,7 +1907,7 @@ export const articles: Article[] = [
     summary: bi("香港受养人能否工作，不能只看签证上写着“受养人”。入境处按担保人获准来港的类别区分；获准来港就读人士的受养人，原则上须先取得入境处处长许可才可就业。", "Whether a Hong Kong dependant may work cannot be determined from the word “dependant” alone. The Immigration Department distinguishes sponsor categories; dependants of persons admitted for study generally need prior permission from the Director of Immigration before taking up employment."),
     image: "/images/identity-v3/identity-family.png",
     tags: [bi("香港受养人签证", "Hong Kong dependant visa"), bi("工作许可", "Employment permission"), bi("在港读书", "Study in Hong Kong"), bi("逗留条件", "Conditions of stay")],
-    source: { name: "香港入境事务处：受养人安排", url: "https://www.immd.gov.hk/hks/services/visas/residence_as_dependant.html", checkedAt: "2026-12-24" },
+    source: { name: bi("香港入境事务处：受养人安排", "Hong Kong Immigration Department: Dependant Arrangements"), url: "https://www.immd.gov.hk/hks/services/visas/residence_as_dependant.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("受养人是否可以工作，取决于担保人的入境类别及个人获批条件。", "A dependant’s ability to work depends on the sponsor’s admission category and the individual’s approved conditions."),
       bi("获准来港就读人士的受养人，未经入境处处长事先许可，不可在港从事雇佣工作。", "A dependant of a person admitted for study may not take up employment in Hong Kong without prior permission from the Director of Immigration."),
@@ -1949,7 +1949,7 @@ export const articles: Article[] = [
     summary: bi("七年不是简单累计出入境天数，也不是任何签证持有人住满七年就自动成为永久居民。居留权资格取决于法定类别、连续通常居住及个别身份条件，并须向入境处申请确认。", "Seven years is not simply a count of days spent in Hong Kong, and not every visa holder automatically becomes a permanent resident after seven years. Right-of-abode eligibility depends on statutory categories, continuous ordinary residence and individual status requirements, and must be established through the Immigration Department."),
     image: "/images/identity-v3/identity-hong-kong.png",
     tags: [bi("香港永居", "Hong Kong permanent residence"), bi("七年通常居住", "Seven years ordinary residence"), bi("居留权", "Right of abode"), bi("入境权", "Right to land")],
-    source: { name: "香港入境事务处：居留权资格", url: "https://www.immd.gov.hk/eng/services/roa/eligible.html", checkedAt: "2026-12-24" },
+    source: { name: bi("香港入境事务处：居留权资格", "Hong Kong Immigration Department: Right of Abode Eligibility"), url: "https://www.immd.gov.hk/eng/services/roa/eligible.html", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("七年连续通常居住是部分法定类别的重要条件，但不是脱离其他条件的自动批准机制。", "Seven years of continuous ordinary residence is important for certain statutory categories, but it is not an automatic approval mechanism detached from other conditions."),
       bi("通常居住强调合法、自愿及以定居为目的，暂时离港不一定中断。", "Ordinary residence focuses on lawful and voluntary residence for a settled purpose; temporary absence does not necessarily interrupt it."),
@@ -1993,7 +1993,7 @@ export const articles: Article[] = [
     summary: bi("TVC是存入指定可扣税自愿供款账户的强积金供款，并非所有额外自愿供款都能扣税。年度扣税上限为TVC与合资格延期年金保费合计6万元，账户资金通常须保存至65岁或符合法定提前提取条件。", "TVC is an MPF contribution made to a designated tax-deductible voluntary contribution account; not every extra voluntary contribution qualifies. The annual deduction cap is HK$60,000 in aggregate with qualifying deferred annuity premiums, and the account is generally preserved until age 65 unless statutory early-withdrawal grounds apply."),
     image: "/images/wealth-v3/family-harbour.png",
     tags: [bi("强积金TVC", "MPF TVC"), bi("税务扣除", "Tax deduction"), bi("退休储蓄", "Retirement savings"), bi("香港财富规划", "Hong Kong wealth planning")],
-    source: { name: "积金局：可扣税自愿性供款FAQ", url: "https://www.mpfa.org.hk/sc/info-centre/faq/mpf-system/tax-deductible-voluntary-contributions", checkedAt: "2026-12-24" },
+    source: { name: bi("强制性公积金计划管理局：可扣税自愿性供款常见问题", "Mandatory Provident Fund Schemes Authority: Tax-deductible Voluntary Contributions FAQs"), url: "https://www.mpfa.org.hk/sc/info-centre/faq/mpf-system/tax-deductible-voluntary-contributions", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("只有存入TVC账户的合资格供款才属于可扣税自愿性供款；普通自愿供款不会自动变成TVC。", "Only eligible contributions paid into a TVC account qualify as tax-deductible voluntary contributions; ordinary voluntary contributions do not automatically become TVC."),
       bi("每个课税年度的扣税上限为TVC与合资格延期年金保费合计港币60,000元。", "The annual deduction cap is HK$60,000 in aggregate for TVC and qualifying deferred annuity premiums."),
@@ -2038,7 +2038,7 @@ export const articles: Article[] = [
     summary: bi("医健通跨境健康纪录功能让用户申请分享过去三年的指定电子健康资料给大湾区指定医疗机构。是否分享、分享给谁及使用哪项功能，仍须按官方流程由患者授权。", "Hong Kong eHealth’s cross-boundary health record function lets users apply to share specified electronic health records from the previous three years with designated Greater Bay Area healthcare providers. Whether to share, with whom and through which function remains subject to the patient’s authorization through the official process."),
     image: "/images/health-v2-landscape.png",
     tags: [bi("医健通", "eHealth"), bi("跨境医疗", "Cross-boundary healthcare"), bi("健康纪录", "Health records"), bi("患者同意", "Patient consent")],
-    source: { name: "医健通：跨境健康纪录及个人资料夹", url: "https://www.ehealth.gov.hk/tc/whats-new/ehealth-news/202603/cross-boundary-health-record-sharing.html", publishedAt: "2026-03", checkedAt: "2026-12-24" },
+    source: { name: bi("医健通：跨境健康纪录及个人资料夹", "eHealth: Cross-boundary Health Record and Personal Folder"), url: "https://www.ehealth.gov.hk/tc/whats-new/ehealth-news/202603/cross-boundary-health-record-sharing.html", publishedAt: "2026-03", checkedAt: "2026-12-24" },
     keyPoints: [
       bi("跨境健康纪录功能涉及指定机构及指定资料类别，并非所有境外医院都能自动读取。", "The cross-boundary health record function involves designated providers and specified data categories; not every overseas hospital can automatically access records."),
       bi("用户可申请分享过去三年的指定健康资料，包括过敏、诊断、疫苗、药物及化验报告等。", "Users may apply to share specified records from the previous three years, including allergies, diagnoses, vaccinations, medication and laboratory reports."),
