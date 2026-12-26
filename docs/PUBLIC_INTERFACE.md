@@ -20,3 +20,15 @@ The browser never connects to Core or PostgreSQL directly. The server-side BFF f
 Required server-only configuration: `CORE_TRANSPORT_ENABLED=1`, exact `CORE_PUBLIC_ORIGIN`, exact HTTPS `CORE_API_ORIGIN`, private IPv4 `CORE_PRIVATE_ADDRESS`, and protected mTLS credentials supplied through systemd `CREDENTIALS_DIRECTORY` as `core-client.key`, `core-client.crt`, and `core-server-ca.pem`. No credentials belong in GitHub or public environment examples.
 
 This candidate does not issue a login session. Core must already have issued a valid `__Host-phx-session` cookie on the NOVA origin; the existing optional account link alone does not prove that this same-origin session bootstrap is deployed. Until then the API returns a safe unauthenticated/unavailable state. No member roster, student profile, guardian edit, Consent write, or family mutation route is exposed in this phase.
+
+
+## First-party Session status/logout candidate
+
+Two additional same-origin routes are implemented:
+
+- `GET /session` returns only `{ "authenticated": true|false }`, backed by Core's first-party session resolver.
+- `POST /logout` requires same-origin Origin and the existing opaque session cookie; Core revokes the session and the BFF forwards only the canonical `__Host-phx-session` clearing cookie.
+
+Both routes use the fixed private Core origin and mTLS transport. The browser checks session status before requesting family data and clears family state on logout, page hiding, expiry or authorization denial.
+
+**Login issuance is not yet implemented in the current Core candidate.** Its first-party session handler currently exposes `/session` and `/logout`; the Core integration test explicitly expects `/login` and the OIDC callback to return 404. Do not use the old OIDC handler or claim that the optional account link creates a NOVA-host session. A first-party password/passkey/MFA challenge handler must be completed and separately reviewed before end-to-end login can be accepted.

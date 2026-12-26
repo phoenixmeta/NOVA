@@ -11,6 +11,10 @@ type ListState = "loading" | "choose" | "empty" | "unauthenticated" | "denied" |
 type SummaryState = "idle" | "loading" | "authorized" | "empty" | "expired" | "unavailable" | "denied";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+function readSession(value: unknown, authenticated: boolean): boolean {
+  return isObject(value) && Object.keys(value).length === 1 &&
+    Object.keys(value)[0] === "authenticated" && value.authenticated === authenticated;
+}
 
 function readFamilyList(value: unknown, locale: Locale): FamilyOption[] | null {
   if (!isObject(value) || Object.keys(value).sort().join(",") !== "families,status" || value.status !== "AUTHORIZED" ||
@@ -57,9 +61,13 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
   const [families, setFamilies] = useState<FamilyOption[]>([]);
   const [selectedFamilyId, setSelectedFamilyId] = useState("");
   const [listRevision, setListRevision] = useState(0);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [logoutBusy, setLogoutBusy] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [summaryState, setSummaryState] = useState<SummaryState>("idle");
   const summaryController = useRef<AbortController | null>(null);
+  const listController = useRef<AbortController | null>(null);
+  const logoutBusyRef = useRef(false);
 
   const clearSummary = useCallback(() => {
     summaryController.current?.abort();
@@ -68,23 +76,31 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
     setSummaryState("idle");
   }, []);
 
+  const clearFamilyState = useCallback(() => {
+    listController.current?.abort();
+    summaryController.current?.abort();
+    summaryController.current = null;
+    setFamilies([]);
+    setSelectedFamilyId("");
+    setSummary(null);
+    setSummaryState("idle");
+    setAuthenticated(false);
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
+    listController.current = controller;
     let active = true;
     setListState("loading");
     setFamilies([]);
     setSelectedFamilyId("");
+    setAuthenticated(false);
     clearSummary();
 
     const clearPrivateState = () => {
       active = false;
       controller.abort();
-      summaryController.current?.abort();
-      summaryController.current = null;
-      setFamilies([]);
-      setSelectedFamilyId("");
-      setSummary(null);
-      setSummaryState("idle");
+      clearFamilyState();
       setListState("stale");
     };
     const onVisibilityChange = () => {
@@ -96,12 +112,29 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
 
     void (async () => {
       try {
+        const session = await fetch("/session", {
+          method: "GET", credentials: "same-origin", cache: "no-store", redirect: "error",
+          signal: controller.signal, headers: { Accept: "application/json" },
+        });
+        if (!active || controller.signal.aborted) return;
+        if (session.status === 401) {
+          if (!readSession(await session.json(), false)) { setListState("unavailable"); return; }
+          setListState("unauthenticated");
+          return;
+        }
+        if (session.status !== 200 || !readSession(await session.json(), true)) {
+          setListState("unavailable");
+          return;
+        }
+        if (!active || controller.signal.aborted) return;
+        setAuthenticated(true);
+
         const response = await fetch("/api/core/v1/family-os/families?" + new URLSearchParams({ locale }), {
           method: "GET", credentials: "same-origin", cache: "no-store", redirect: "error",
           signal: controller.signal, headers: { Accept: "application/json" },
         });
         if (!active || controller.signal.aborted) return;
-        if (response.status === 401) { setListState("unauthenticated"); return; }
+        if (response.status === 401) { setAuthenticated(false); setListState("unauthenticated"); return; }
         if (response.status === 403) { setListState("denied"); return; }
         if (!response.ok) { setListState("unavailable"); return; }
         const result = readFamilyList(await response.json(), locale);
@@ -120,7 +153,7 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", clearPrivateState);
     };
-  }, [locale, listRevision, clearSummary]);
+  }, [locale, listRevision, clearSummary, clearFamilyState]);
 
   useEffect(() => {
     if (!summary) return;
@@ -148,10 +181,10 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
       });
       if (controller.signal.aborted) return;
       if (response.status === 401) {
-        setFamilies([]); setSelectedFamilyId(""); setSummaryState("denied"); setListState("unauthenticated"); return;
+        clearFamilyState(); setSummaryState("denied"); setListState("unauthenticated"); return;
       }
       if (response.status === 403) {
-        setFamilies([]); setSelectedFamilyId(""); setSummaryState("denied"); setListState("denied"); return;
+        clearFamilyState(); setSummaryState("denied"); setListState("denied"); return;
       }
       if (!response.ok) { setSummaryState("unavailable"); return; }
       const value = readFamilySummary(await response.json(), selectedFamilyId);
@@ -164,11 +197,37 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
     }
   }
 
+  async function logout() {
+    if (logoutBusyRef.current || !authenticated) return;
+    logoutBusyRef.current = true;
+    setLogoutBusy(true);
+    clearFamilyState();
+    setListState("loading");
+    try {
+      const response = await fetch("/logout", {
+        method: "POST", credentials: "same-origin", cache: "no-store", redirect: "error",
+        headers: { Accept: "application/json" },
+      });
+      if (response.status !== 204) throw new Error("LOGOUT_UNCONFIRMED");
+      const session = await fetch("/session", {
+        method: "GET", credentials: "same-origin", cache: "no-store", redirect: "error",
+        headers: { Accept: "application/json" },
+      });
+      if (session.status !== 401 || !readSession(await session.json(), false)) throw new Error("LOGOUT_UNCONFIRMED");
+      setListState("unauthenticated");
+    } catch {
+      setListState("unavailable");
+    } finally {
+      logoutBusyRef.current = false;
+      setLogoutBusy(false);
+    }
+  }
+
   const listMessage: Record<ListState, string> = {
     loading: t("正在核验登录状态与家庭授权……", "Checking session and family authorization…"),
     choose: t("请选择一个你有权访问的家庭。系统不会自动选择第一个家庭。", "Select a family you are authorized to access. No family is selected automatically."),
     empty: t("当前账户没有可访问的家庭。", "This account has no accessible family."),
-    unauthenticated: t("请先登录统一账户，再进入家庭中心。", "Sign in to your unified account before opening Family Center."),
+    unauthenticated: t("当前尚未建立 NOVA 同源登录会话。第一方登录签发接驳完成后，可在此安全进入家庭中心。", "No NOVA same-origin session is active. Family Center access will be available after first-party login issuance is integrated."),
     denied: t("当前账户没有访问家庭中心的授权。", "This account is not authorized to access Family Center."),
     unavailable: t("家庭授权服务暂时不可用，请稍后重试。", "Family authorization service is temporarily unavailable. Please try again."),
     stale: t("页面已隐藏，出于隐私保护已清除家庭数据。重新显示页面后将重新核验。", "Family data was cleared while the page was hidden. Recheck when the page is visible again."),
@@ -189,6 +248,11 @@ export function FamilyCenterWorkspace({ locale, accountEntry }: { locale: Locale
       <span className={styles.eyebrow}>FAMILY CONTEXT</span>
       <h2 id="family-context-title">{t("统一账户与家庭授权", "Unified account & family authorization")}</h2>
       <p role="status" aria-live="polite">{listMessage[listState]}</p>
+      {authenticated ? (
+        <button type="button" className={styles.secondaryButton} onClick={() => void logout()} disabled={logoutBusy}>
+          {logoutBusy ? t("正在安全退出……", "Signing out…") : t("安全退出", "Sign out")}
+        </button>
+      ) : null}
       {listState === "unauthenticated" && accountEntry ? <div className={styles.account}>{accountEntry}</div> : null}
       {listState === "choose" ? (
         <form className={styles.contextForm} onSubmit={loadSummary}>

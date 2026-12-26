@@ -100,3 +100,85 @@ test("Core 401 and 403 are preserved without exposing upstream bodies", async ()
     assert.deepEqual(await response.json(), { error: status === 401 ? "SESSION_REQUIRED" : "ACCESS_DENIED" });
   }
 });
+
+
+import { proxyCoreSession } from "../lib/core-workspace-proxy.mjs";
+
+const sessionOrigin = "https://phoenixnova.example.invalid";
+const sessionCore = "https://core.internal.example.invalid";
+const sessionCookie = "__Host-phx-session=" + "A".repeat(43);
+const clearCookie = "__Host-phx-session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+const sessionEnv = {
+  CORE_TRANSPORT_ENABLED: "1", CORE_PUBLIC_ORIGIN: sessionOrigin, CORE_API_ORIGIN: sessionCore,
+  CORE_PRIVATE_ADDRESS: "10.0.0.8", CORE_MTLS_CLIENT_KEY: "fixture-key",
+  CORE_MTLS_CLIENT_CERT: "fixture-cert", CORE_MTLS_CA: "fixture-ca",
+};
+const sessionRequest = (path, headers = {}, method = "GET") => new Request(sessionOrigin + path, {
+  method, headers: { Cookie: sessionCookie, ...headers },
+});
+const sessionFetch = handler => options => {
+  assert.equal(options.coreOrigin, sessionCore);
+  assert.equal(options.publicOrigin, sessionOrigin);
+  assert.equal(options.serverAddress, "10.0.0.8");
+  assert.ok(options.tls.key && options.tls.cert && options.tls.ca);
+  return handler;
+};
+
+test("anonymous same-origin session check returns signed-out state without Core transport", async () => {
+  let calls = 0;
+  const result = await proxyCoreSession(sessionRequest("/session", { Cookie: "" }), sessionEnv, "session", () => { calls++; throw Error("must not connect"); });
+  assert.equal(result.status, 401);
+  assert.deepEqual(await result.json(), { authenticated: false });
+  assert.equal(calls, 0);
+  assert.match(result.headers.get("cache-control"), /no-store/);
+});
+
+test("authenticated session status forwards only the opaque first-party cookie over mTLS", async () => {
+  const result = await proxyCoreSession(sessionRequest("/session"), sessionEnv, "session",
+    sessionFetch(async (url, options) => {
+      assert.equal(url, sessionCore + "/session");
+      assert.equal(options.method, "GET");
+      assert.equal(options.headers.Cookie, sessionCookie);
+      assert.equal(options.headers.Origin, undefined);
+      return Response.json({ authenticated: true });
+    }));
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), { authenticated: true });
+  assert.match(result.headers.get("cache-control"), /no-store/);
+});
+
+test("session status rejects malformed Core DTOs, upstream cookies and redirects", async () => {
+  for (const upstream of [
+    Response.json({ authenticated: true, actorId: "private" }),
+    Response.json({ authenticated: true }, { headers: { "Set-Cookie": "other=1" } }),
+    new Response(null, { status: 302, headers: { Location: "https://evil.invalid/" } }),
+    Response.json({ authenticated: false }, { status: 200 }),
+  ]) {
+    const result = await proxyCoreSession(sessionRequest("/session"), sessionEnv, "session", sessionFetch(async () => upstream));
+    assert.equal(result.status, 503);
+    assert.deepEqual(await result.json(), { error: "UNAVAILABLE" });
+  }
+});
+
+test("logout requires same-origin POST and forwards only the exact session cookie", async () => {
+  const result = await proxyCoreSession(sessionRequest("/logout", { Origin: sessionOrigin }, "POST"), sessionEnv, "logout",
+    sessionFetch(async (url, options) => {
+      assert.equal(url, sessionCore + "/logout");
+      assert.equal(options.method, "POST");
+      assert.equal(options.headers.Cookie, sessionCookie);
+      assert.equal(options.headers.Origin, sessionOrigin);
+      return new Response(null, { status: 204, headers: { "Set-Cookie": clearCookie } });
+    }));
+  assert.equal(result.status, 204);
+  assert.equal(result.headers.get("set-cookie"), clearCookie);
+  assert.match(result.headers.get("cache-control"), /no-store/);
+});
+
+test("logout rejects cross-origin, missing sessions and non-canonical clearing cookies", async () => {
+  const never = () => { throw Error("must not connect"); };
+  assert.equal((await proxyCoreSession(sessionRequest("/logout", { Origin: "https://evil.invalid" }, "POST"), sessionEnv, "logout", never)).status, 403);
+  assert.equal((await proxyCoreSession(sessionRequest("/logout", { Origin: sessionOrigin, Cookie: "" }, "POST"), sessionEnv, "logout", never)).status, 401);
+  const bad = await proxyCoreSession(sessionRequest("/logout", { Origin: sessionOrigin }, "POST"),
+    sessionEnv, "logout", sessionFetch(async () => new Response(null, { status: 204, headers: { "Set-Cookie": "session=; Path=/" } })));
+  assert.equal(bad.status, 503);
+});

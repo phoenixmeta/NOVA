@@ -90,7 +90,7 @@ const sheet=[];
       if(r.status()!==200||!html.includes('id="'+id+'"'))badAnchors.add(path);
     }
     for(const href of localImages) {const r=await request.request.get(origin+href);if(r.status()!==200)extra.push({path:href,issue:'asset '+r.status()});}
-    for(const suffix of ['/api/core/v1/family-os/students','/api/customer-auth/login','/session','/login','/zh/account','/zh/corporate-os','/zh/family-center/unknown','/en/family-center/unknown','/zh/application','/zh/identity/assessment','/en/education/programmes','/zh/education/unknown','/en/insights/articles/unknown','/en/wealth/guides/unknown','/xx/about']){
+    for(const suffix of ['/api/core/v1/family-os/students','/api/customer-auth/login','/login','/zh/account','/zh/corporate-os','/zh/family-center/unknown','/en/family-center/unknown','/zh/application','/zh/identity/assessment','/en/education/programmes','/zh/education/unknown','/en/insights/articles/unknown','/en/wealth/guides/unknown','/xx/about']){
       const r=await request.request.get(origin+suffix);
       if(r.status()!==404)extra.push({path:suffix,issue:'negative '+r.status()});
     }
@@ -105,6 +105,12 @@ const sheet=[];
         !r.headers()['x-robots-tag']?.includes('noindex')||!html.includes('data-testid="family-center-public-shell"')||
         !html.includes('data-testid="family-center-workspace"'))extra.push({path:pagePath,issue:'family entry gate'});
     }
+    const session = await request.request.get(origin+'/session');
+    if(session.status()!==401 || JSON.stringify(await session.json())!==JSON.stringify({authenticated:false}))
+      extra.push({path:'/session',issue:'anonymous session status must be 401/authenticated=false'});
+    const anonymousLogout = await request.request.post(origin+'/logout');
+    if(anonymousLogout.status()!==401 || !anonymousLogout.headers()['cache-control']?.includes('no-store'))
+      extra.push({path:'/logout',issue:'anonymous logout must fail closed'});
     const familyList = await request.request.get(origin+'/api/core/v1/family-os/families?locale=zh');
     if(familyList.status()!==401 || !familyList.headers()['cache-control']?.includes('no-store'))
       extra.push({path:'/api/core/v1/family-os/families',issue:'unauthenticated family BFF must fail closed with 401/no-store'});
