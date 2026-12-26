@@ -9,7 +9,8 @@
   "scripts": {
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:family": "node --test tests/nova-family-center-route.test.mjs tests/core-workspace-dto.test.mjs tests/core-workspace-proxy.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

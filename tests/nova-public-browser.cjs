@@ -103,8 +103,11 @@ const sheet=[];
       const html=await r.text();
       if(r.status()!==200||!r.headers()['cache-control']?.includes('no-store')||
         !r.headers()['x-robots-tag']?.includes('noindex')||!html.includes('data-testid="family-center-public-shell"')||
-        !html.includes('data-family-state="unavailable"'))extra.push({path:pagePath,issue:'family entry gate'});
+        !html.includes('data-testid="family-center-workspace"'))extra.push({path:pagePath,issue:'family entry gate'});
     }
+    const familyList = await request.request.get(origin+'/api/core/v1/family-os/families?locale=zh');
+    if(familyList.status()!==401 || !familyList.headers()['cache-control']?.includes('no-store'))
+      extra.push({path:'/api/core/v1/family-os/families',issue:'unauthenticated family BFF must fail closed with 401/no-store'});
     for(const suffix of ['/robots.txt','/sitemap.xml','/sitemap-health.xml','/sitemap-education.xml','/sitemap-guides.xml','/sitemap-insights.xml','/sitemap-programmes.xml','/sitemap-schools.xml','/sitemap-universities.xml','/zh/insights/feed.xml','/en/insights/feed.xml']){
       const r=await request.request.get(origin+suffix);
       if(r.status()!==200||!r.headers()['x-robots-tag']?.includes('noindex'))extra.push({path:suffix,issue:'public machine route '+r.status()});

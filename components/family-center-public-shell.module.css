@@ -21,3 +21,15 @@
 .cardStatus{font-size:10px}
 @media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.top,.heading{align-items:flex-start;flex-direction:column;gap:10px}.grid{grid-template-columns:minmax(0,1fr)}.workspace{padding:16px}.panel,.card{padding:16px}}
+
+.contextForm{display:grid;max-width:520px;gap:9px;margin-top:16px;font-size:13px}
+.contextForm select{min-height:44px;max-width:100%;width:100%;padding:9px;border:1px solid #cbd6dc;border-radius:8px;color:var(--fc-deep);background:#fff}
+.contextForm button,.secondaryButton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:max-content;max-width:100%;padding:10px 16px;border:1px solid var(--brand-deepsea,#15384e);border-radius:8px;background:var(--brand-deepsea,#15384e);color:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.contextForm button:disabled{opacity:.5;cursor:not-allowed}
+.secondaryButton{margin-top:10px;background:#fff;color:var(--brand-deepsea,#15384e)}
+.summary{margin-top:18px;padding-top:16px;border-top:1px solid var(--fc-line)}
+.summary h3{margin:0 0 8px;color:var(--fc-deep);font-size:15px;font-weight:650}
+.summary p,.summary small{color:var(--fc-muted);font-size:12px;line-height:1.7}
+.summary ul{list-style:none;padding:0;margin:12px 0}
+.summary li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--fc-line);font-size:13px}
+.summary li strong{color:#526d63;font-size:11px}
