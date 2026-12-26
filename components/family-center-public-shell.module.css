@@ -1,0 +1,23 @@
+.surface{min-height:100vh;background:#f5f7f8;color:var(--brand-ink,#1c2c37)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);border-bottom:1px solid #e2e8ec;background:var(--surface-ivory,#fff)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--brand-deepsea,#15384e);font-size:13px}
+.nav a,.account a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.workspace{max-width:1320px;margin:0 auto;padding:clamp(16px,3vw,40px);--fc-deep:var(--brand-deepsea,#15384e);--fc-muted:#64727d;--fc-line:#e2e8ec}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:8px 0 22px;border-bottom:1px solid var(--fc-line)}
+.eyebrow{display:block;color:var(--fc-muted);font-size:10px;font-weight:650;letter-spacing:1.6px;margin-bottom:8px}
+.heading h1{margin:0;color:var(--fc-deep);font-size:clamp(28px,4vw,42px);font-weight:680;line-height:1.2}
+.heading p,.panel p,.card p{color:var(--fc-muted);line-height:1.75;overflow-wrap:anywhere}
+.heading p{margin:8px 0 0;font-size:14px}
+.badge,.cardStatus{display:inline-flex;align-items:center;color:#526d63;background:#edf4f0;padding:6px 10px;border-radius:999px;font-size:11px;white-space:normal;flex-shrink:0}
+.panel,.card{min-width:0;padding:20px;background:#fff;border:1px solid var(--fc-line);border-radius:13px}
+.panel{margin:18px 0}
+.panel h2,.sectionTitle{font-size:18px;font-weight:650;margin:0 0 10px;color:var(--fc-deep)}
+.context{display:grid;max-width:480px;gap:7px;margin-top:16px;font-size:13px}
+.context select{min-height:44px;max-width:100%;width:100%;padding:9px;border:1px solid #cbd6dc;border-radius:8px;color:#64727d;background:#f5f7f8}
+.account a{font-weight:650;color:var(--fc-deep)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card h3{color:var(--fc-deep);font-size:16px;font-weight:650;margin:12px 0 6px}
+.card p{font-size:13px;margin:0 0 12px}
+.cardStatus{font-size:10px}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.top,.heading{align-items:flex-start;flex-direction:column;gap:10px}.grid{grid-template-columns:minmax(0,1fr)}.workspace{padding:16px}.panel,.card{padding:16px}}

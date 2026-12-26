@@ -3,3 +3,7 @@
 NOVA serves informational GET and HEAD pages. Insights search performs a GET against this website. There is no public JSON service in this candidate.
 
 The optional sign-in anchor is absent when `NOVA_PRIVATE_ACCOUNT_ENTRY_URL` is empty or invalid. Set it only to the approved HTTPS sign-in endpoint on a Phoenix Nova subdomain. The URL must contain no credentials, query string or fragment. Navigation carries no session, return URL, family or student identifier from NOVA. The destination owns authentication, authorization and session cookies.
+
+## Family Center entry candidate
+
+The two localized Family Center pages and entry redirects are navigation-only presentation surfaces. They are intentionally excluded from the public route/sitemap registry and are marked noindex and no-store. The existing optional approved account link remains the only account entry. The public shell does not issue or resolve Sessions, fetch household data, implement Family OS authorization, or provide a database connection. Until the private service contract and same-origin integration are accepted, the family selector is disabled and no family records are displayed. No new package dependencies or environment variables are required.

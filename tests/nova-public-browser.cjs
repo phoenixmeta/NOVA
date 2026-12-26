@@ -5,6 +5,9 @@ const pairs = require('../lib/public-routes.json');
 const port = process.env.NOVA_TEST_PORT || '3334';
 const origin = `http://127.0.0.1:${port}`;
 const mapping=new Map(Object.entries(pairs).flatMap(([zh,en])=>[[zh,en],[en,zh]]));
+// Family Center is a non-indexed navigation surface, not part of the public sitemap registry.
+mapping.set('/zh/family-center','/en/family-center');
+mapping.set('/en/family-center','/zh/family-center');
 const routes=[...mapping.keys()].filter(p=>!p.endsWith('.xml'));
 const widths=[320,390,768,1440];
 const sheet=[];
@@ -72,7 +75,7 @@ const sheet=[];
         const u=new URL(href,origin+row.route);
         if(u.origin!==origin)continue;
         const target=u.pathname.replace(/\/$/,'')||'/';
-        if(!byPath.has(target)&&!['/','/zh/education/academy','/en/education/academy','/zh/insights/feed.xml','/en/insights/feed.xml'].includes(target))badLinks.add(row.route+' -> '+href);
+        if(!byPath.has(target)&&!['/','/zh/education/academy','/en/education/academy','/zh/insights/feed.xml','/en/insights/feed.xml','/zh/family-center/entry','/en/family-center/entry'].includes(target))badLinks.add(row.route+' -> '+href);
         if(u.hash && u.search && byPath.has(target)) queryAnchors.add(u.pathname+u.search+u.hash);
         else if(u.hash&&byPath.has(target)&&!byPath.get(target).ids?.includes(decodeURIComponent(u.hash.slice(1))))badAnchors.add(row.route+' -> '+href);
       }
@@ -87,9 +90,20 @@ const sheet=[];
       if(r.status()!==200||!html.includes('id="'+id+'"'))badAnchors.add(path);
     }
     for(const href of localImages) {const r=await request.request.get(origin+href);if(r.status()!==200)extra.push({path:href,issue:'asset '+r.status()});}
-    for(const suffix of ['/api/core/v1/family-os/students','/api/customer-auth/login','/session','/login','/zh/account','/zh/corporate-os','/en/family-center','/zh/application','/zh/identity/assessment','/en/education/programmes','/zh/education/unknown','/en/insights/articles/unknown','/en/wealth/guides/unknown','/xx/about']){
+    for(const suffix of ['/api/core/v1/family-os/students','/api/customer-auth/login','/session','/login','/zh/account','/zh/corporate-os','/zh/family-center/unknown','/en/family-center/unknown','/zh/application','/zh/identity/assessment','/en/education/programmes','/zh/education/unknown','/en/insights/articles/unknown','/en/wealth/guides/unknown','/xx/about']){
       const r=await request.request.get(origin+suffix);
       if(r.status()!==404)extra.push({path:suffix,issue:'negative '+r.status()});
+    }
+    for (const locale of ['zh','en']) {
+      const pagePath = '/'+locale+'/family-center';
+      const entry = await request.request.get(origin+pagePath+'/entry',{maxRedirects:0});
+      const location = entry.headers().location;
+      if(entry.status()!==307||!location||new URL(location,origin).pathname!==pagePath)extra.push({path:pagePath+'/entry',issue:'family entry redirect'});
+      const r=await request.request.get(origin+pagePath);
+      const html=await r.text();
+      if(r.status()!==200||!r.headers()['cache-control']?.includes('no-store')||
+        !r.headers()['x-robots-tag']?.includes('noindex')||!html.includes('data-testid="family-center-public-shell"')||
+        !html.includes('data-family-state="unavailable"'))extra.push({path:pagePath,issue:'family entry gate'});
     }
     for(const suffix of ['/robots.txt','/sitemap.xml','/sitemap-health.xml','/sitemap-education.xml','/sitemap-guides.xml','/sitemap-insights.xml','/sitemap-programmes.xml','/sitemap-schools.xml','/sitemap-universities.xml','/zh/insights/feed.xml','/en/insights/feed.xml']){
       const r=await request.request.get(origin+suffix);
