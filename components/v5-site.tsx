@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import { headers } from "next/headers";
 import { publicCounterpart } from "@/lib/public-route-policy";
 import { AdmissionsContent, AdmissionsShortcut } from "./admissions-public";
@@ -11,8 +12,8 @@ const journeyData = [
     en: "Next Generation",
     zhDescription: "从学习方式、课程体系到升学与职业方向，陪孩子形成可持续的成长路径。",
     enDescription: "From learning and curricula to admissions and future direction, build a path that can keep evolving.",
-    zhDetail: "DSE、A-Level、IB、国际学校、大学规划、ASKWISE、面试与职业方向",
-    enDetail: "DSE, A-Level, IB, international schools, university planning, ASKWISE, interviews and career direction",
+    zhDetail: `DSE、A-Level、IB、国际学校、大学规划、${askPhoenixBrand.zh}、面试与职业方向`,
+    enDetail: `DSE, A-Level, IB, international schools, university planning, ${askPhoenixBrand.en}, interviews and career direction`,
   },
   {
     no: "02",
@@ -87,6 +88,7 @@ const routeLabels = {
   lighthouse: ["成长灯塔", "Growth Lighthouse"],
   services: ["专业服务", "Services"],
   insights: ["洞察", "Insights"],
+  askphoenix: [askPhoenixBrand.zh, askPhoenixBrand.en],
   oriental: ["凤启东方", "Phoenix Oriental"],
   about: ["关于我们", "About Us"],
   "family-center": ["家庭中心", "Family Center"],
@@ -117,14 +119,14 @@ const professionalNavigation = [
 const primaryNavigation = [
   { id: "home", page: "home" },
   ...professionalNavigation,
-  { id: "insights", page: "insights" },
+  { id: "askphoenix", page: "askphoenix" },
 ] as const;
 
 function pick(locale: Locale, zh: string, en: string) {
   return locale === "zh" ? zh : en;
 }
 
-type SitePage = PageId | "family-center" | "health" | "health/family" | "identity" | "education" | "wealth";
+type SitePage = PageId | "askphoenix" | "family-center" | "health" | "health/family" | "identity" | "education" | "wealth";
 
 function hrefFor(locale: Locale, page: SitePage) {
   return localizedHref(locale, page === "home" ? "" : `/${page}`);

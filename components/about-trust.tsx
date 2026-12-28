@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import Link from "@/components/public-link";
 import styles from "./about-trust.module.css";
 
@@ -28,7 +29,7 @@ const ecosystem = [
   ["凤启罗盘", "Phoenix Compass", "介绍已开放 · 部分评估受控", "Overview available · selected assessments restricted", "从四个领域梳理家庭目标及选择。", "Explore family goals across four professional domains."],
   ["凤启家序", "Family OS", "受控预览", "Controlled preview", "支持长期服务协作与重要信息管理，实际功能以授权和开放范围为准。", "Designed for ongoing coordination and information management, subject to authorisation and availability."],
   ["凤启学苑", "Phoenix Academy", "课程介绍已开放", "Course information available", "围绕教育成长、课程与持续学习提供专业支持。", "An education ecosystem for courses, growth and continuing learning."],
-  ["ASKWISE™", "ASKWISE™", "规划与探索", "In exploration", "探索智能学习辅助、思维训练及学习反馈。", "Explores intelligent learning support, thinking skills and feedback."],
+  [askPhoenixBrand.zh, askPhoenixBrand.en, "规划与探索", "In exploration", "探索智能学习辅助、思维训练及学习反馈。", "Explores intelligent learning support, thinking skills and feedback."],
 ] as const;
 
 export function AboutTrustSections({ locale, wealthHref, principles }: { locale: Locale; wealthHref: string; principles: React.ReactNode }) {

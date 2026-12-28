@@ -15,6 +15,8 @@
 .context{display:grid;max-width:480px;gap:7px;margin-top:16px;font-size:13px}
 .context select{min-height:44px;max-width:100%;width:100%;padding:9px;border:1px solid #cbd6dc;border-radius:8px;color:#64727d;background:#f5f7f8}
 .account a{font-weight:650;color:var(--fc-deep)}
+.unavailableButton{min-height:44px;padding:10px 16px;border:1px solid var(--fc-line);border-radius:8px;background:#edf4f0;color:#526d63;cursor:not-allowed}
+.publicInsights{display:inline-flex;min-height:44px;align-items:center;color:var(--fc-deep);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .card h3{color:var(--fc-deep);font-size:16px;font-weight:650;margin:12px 0 6px}
 .card p{font-size:13px;margin:0 0 12px}

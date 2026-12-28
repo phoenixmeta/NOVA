@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import Image from "next/image";
 import { AOYU_WORLD_ART } from "@/lib/nova-hall-art";
 import styles from "./aoyu-world-art.module.css";
@@ -9,7 +10,7 @@ type Props = {
 };
 
 export function AoyuWorldArt({ enabled, locale, variant = "hero" }: Props) {
-  const label = locale === "zh" ? "鳌鱼 · 问思洲 ASKWISE" : "Aoyu · ASKWISE";
+  const label = locale === "zh" ? `鳌鱼 · ${askPhoenixBrand.zh}` : `Aoyu · ${askPhoenixBrand.en}`;
   return (
     <figure className={`${styles.artwork} ${styles[variant]}`} aria-hidden={variant === "companion" ? true : undefined} data-testid={`aoyu-art-${variant}`} data-art-enabled={enabled ? "true" : "false"}>
       {enabled ? (

@@ -14,6 +14,7 @@ export function FamilyCenterPublicShell({ locale }: { locale: Locale }) {
       <header className={styles.top}>
         <BrandMark compact href={`/${locale}`} label={t("凤启环球首页", "Phoenix Nova home")} />
         <nav aria-label={t("家庭中心导航", "Family Center navigation")} className={styles.nav}>
+          <a href="#personal-insights">{t("我的洞察", "My insights")}</a>
           <a href={`/${en ? "zh" : "en"}/family-center`} hrefLang={en ? "zh-Hans" : "en"}>{en ? "中文" : "EN"}</a>
           <a href={`/${locale}`}>{t("返回官网", "Back to website")}</a>
         </nav>
@@ -27,10 +28,12 @@ export function FamilyCenterPublicShell({ locale }: { locale: Locale }) {
           </div>
           <span className={styles.badge}>{t("服务接驳中", "Integration pending")}</span>
         </div>
-        <section className={styles.panel} aria-labelledby="family-context-title">
+        <section id="account-access" className={styles.panel} aria-labelledby="family-context-title">
           <span className={styles.eyebrow}>FAMILY CONTEXT</span>
           <h2 id="family-context-title">{t("统一账户与家庭授权", "Unified account & family authorization")}</h2>
           <p role="status">{t("家庭数据服务尚未启用。本页面不读取或显示任何家庭资料。", "Family data services are not enabled. This page neither reads nor displays family records.")}</p>
+          <p>{t("统一账户注册及登录尚未开放；完成接驳后方可安全进入 Family OS。", "Unified account registration and sign-in are not yet available. Family OS can be accessed after the connection is approved.")}</p>
+          <button className={styles.unavailableButton} type="button" disabled>{t("进入 Family OS · 暂未开放", "Enter Family OS · Not available yet")}</button>
           <div className={styles.context}>
             <label htmlFor="family-context-select">{t("当前家庭", "Selected family")}</label>
             <select id="family-context-select" disabled defaultValue="">
@@ -38,6 +41,11 @@ export function FamilyCenterPublicShell({ locale }: { locale: Locale }) {
             </select>
           </div>
           <div className={styles.account}><PublicAccountLink locale={locale} /></div>
+        </section>
+        <section id="personal-insights" className={styles.panel} aria-labelledby="personal-insights-title">
+          <h2 id="personal-insights-title">{t("我的洞察", "My insights")}</h2>
+          <p>{t("个人洞察需要统一账户登录；注册和登录目前尚未开放。", "Personal insights require unified account sign-in, which is not yet available.")}</p>
+          <a className={styles.publicInsights} href={`/${locale}/insights`}>{t("浏览公开洞察", "Explore public insights")} ↗</a>
         </section>
         <section aria-labelledby="family-compass-title">
           <h2 className={styles.sectionTitle} id="family-compass-title">{t("四大成长方向", "Four areas of growth")}</h2>

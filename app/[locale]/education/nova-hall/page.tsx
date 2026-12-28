@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NovaHallEntry } from "@/components/nova-hall-entry";
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (locale !== "zh" && locale !== "en") return {};
   const title = locale === "zh" ? "启明堂 NOVA HALL" : "NOVA HALL · PHOENIX NOVA";
   const description = locale === "zh"
-    ? "启明堂以课程、导师与 ASKWISE 学习支持，陪伴学生探索、思考与成长。"
-    : "NOVA HALL brings courses, tutor support and ASKWISE together for learning, exploration and growth.";
+    ? `了解启明堂课程、导师服务与${askPhoenixBrand.zh}学习支持入口。`
+    : `Explore NOVA HALL courses, tutor support and the ${askPhoenixBrand.en} learning entry.`;
   return {
     title,
     description,

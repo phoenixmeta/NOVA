@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 // Public presentation transplanted from #154 d778f380 / V9.2 archive.
 // Private entries remain unavailable until their real Core grants and routes are accepted.
 import type { Locale } from "./v5-site";
@@ -26,7 +27,7 @@ export function EducationAskwiseIsland({ locale }: { locale: Locale }) {
   return <div className={styles.page}>
       <section className={`${styles.section} ${styles.learningSection}`} id="academy" aria-labelledby="learning-title"><div className={styles.container}>
         <div className={styles.learningAtmosphere} aria-hidden="true" data-testid="askwise-island-scene" />
-        <header className={styles.sectionHeading}><div><p className={styles.eyebrow}>{t("问思洲 · ASKWISE LAND", "ASKWISE LAND · LEARNING SPACE")}</p><h2 id="learning-title">{t("以问启思，以思致远。", "Ask to reflect. Reflect to go further.")}</h2><p>{t("以启开智，以明照心。启明堂与问思门，陪伴学习与成长。", "Open the mind through learning; let clarity guide the heart. NOVA HALL and ASKWISE support learning and growth.")}</p></div></header>
+        <header className={styles.sectionHeading}><div><p className={styles.eyebrow}>{t(`${askPhoenixBrand.zh} · 学习空间`, `${askPhoenixBrand.en} · Learning space`)}</p><h2 id="learning-title">{t("以问启思，以思致远。", "Ask to reflect. Reflect to go further.")}</h2><p>{t(`以启开智，以明照心。启明堂与${askPhoenixBrand.zh}，陪伴学习与成长。`, `Open the mind through learning. NOVA HALL and ${askPhoenixBrand.en} support learning and growth.`)}</p></div></header>
         <div className={styles.productGrid} data-testid="askwise-product-grid">
           <article className={styles.productCard} id="academy-booking" data-testid="nova-hall-product" data-product-entry="nova-hall">
             <ProductBuildingIcon building="hall" />
@@ -37,11 +38,11 @@ export function EducationAskwiseIsland({ locale }: { locale: Locale }) {
           </article>
           <article className={styles.productCard} id="askwise" data-testid="askwise-product" data-product-entry="askwise">
             <ProductBuildingIcon building="gate" />
-            <h3 id="askwise-title">问思门</h3><p className={styles.productNameEn} data-product-name-en>ASKWISE</p>
+            <h3 id="askwise-title">{t(askPhoenixBrand.zh, "Learning support")}</h3><p className={styles.productNameEn} data-product-name-en lang="en">{askPhoenixBrand.en}</p>
             <p className={styles.productKeywords} data-product-keywords>{t("提问 · 思考 · 反思 · 探索", "Ask · Think · Reflect · Explore")}</p>
-            <details className={styles.learningStepsMore} data-testid="askwise-learning-flow"><summary>{t("查看问思学习流程", "See the ASKWISE learning flow")}</summary><ol className={styles.learningSteps}>{learningSteps.map(step => <li key={step[1]} data-testid="learning-step">{copy(step)}</li>)}</ol></details>
-            <p className={styles.entryState}>{t("问思门在线学习空间暂未开放。您可先了解学习流程。", "The ASKWISE learning space is not open yet. Explore the learning process in the meantime.")}</p>
-            <button className={styles.entryButton} type="button" disabled data-testid="askwise-entry-disabled" data-product-entry-button>{t("开启问思之旅 →", "Begin the ASKWISE journey →")}</button>
+            <details className={styles.learningStepsMore} data-testid="askwise-learning-flow"><summary>{t(`查看${askPhoenixBrand.zh}学习流程`, `See the ${askPhoenixBrand.en} learning flow`)}</summary><ol className={styles.learningSteps}>{learningSteps.map(step => <li key={step[1]} data-testid="learning-step">{copy(step)}</li>)}</ol></details>
+            <p className={styles.entryState}>{t(`${askPhoenixBrand.zh}在线学习空间暂未开放。您可先了解学习流程。`, `The ${askPhoenixBrand.en} learning space is not open yet. Explore the learning process in the meantime.`)}</p>
+            <button className={styles.entryButton} type="button" disabled data-testid="askwise-entry-disabled" data-product-entry-button>{t(`进入${askPhoenixBrand.zh} →`, `Enter ${askPhoenixBrand.en} →`)}</button>
           </article>
         </div>
       </div></section>

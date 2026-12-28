@@ -1,3 +1,4 @@
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/v5-site";
 import { AoyuWorldArt } from "@/components/aoyu-world-art";
 import { NovaHallPublishedCourses } from "@/components/nova-hall-published-courses";
@@ -18,11 +19,11 @@ export function NovaHallEntry({ locale, approvedArt, loginHref, catalog }: { loc
               <p className={styles.brand}>PHOENIX NOVA™</p>
               <p className={styles.kicker}>{t("启明堂 · NOVA HALL", "NOVA HALL · PHOENIX NOVA™")}</p>
               <h1 id="nova-hall-title">{t("启明堂", "Nova Hall")}</h1>
-              <p className={styles.guardian}>{t("鳌鱼 AOYU · 问思洲 ASKWISE LAND", "AOYU · ASKWISE LAND")}</p>
+              <p className={styles.guardian}>{t(`鳌鱼 AOYU · ${askPhoenixBrand.zh}`, `AOYU · ${askPhoenixBrand.en}`)}</p>
               <p className={styles.lead}>{t("在探索中学习，在思考中成长。", "Learn through exploration. Grow through reflection.")}</p>
               <p className={styles.description}>{t(
                 "以课程与导师支持为基础，陪伴学生理解问题、练习表达，并在持续学习中建立自己的节奏。",
-                "Courses, tutor support and ASKWISE help learners understand questions, practise expression and build a steady rhythm for learning."
+                "Courses and tutor support help learners understand questions, practise expression and build a steady rhythm for learning."
               )}</p>
               <ul className={styles.values} aria-label={t("启明堂学习体验", "Nova Hall learning experience")}>
                 {["教育", "探索", "思考", "成长"].map((item, index) => (
@@ -66,7 +67,7 @@ export function NovaHallEntry({ locale, approvedArt, loginHref, catalog }: { loc
             <article className={styles.accessCard} data-testid="nova-hall-student-access">
               <p className={styles.cardKicker}>STUDENT</p>
               <h3>{t("学生学习空间", "Student learning space")}</h3>
-              <p>{t("沿用现有 ASKWISE 作答、课程与恢复能力。", "Uses the existing ASKWISE answers, courses and recovery capabilities.")}</p>
+              <p>{t(`获授权后可使用${askPhoenixBrand.zh}学习支持。`, `Access to ${askPhoenixBrand.en} learning support requires authorization.`)}</p>
               <span className={styles.roleStatus}>{loginHref ? t("按个人学习权限进入", "Access follows your learning permissions") : t("服务端授权接通后开放", "Opens after server-side authorization is connected")}</span>
             </article>
 

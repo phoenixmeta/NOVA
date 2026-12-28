@@ -18,6 +18,8 @@ import {
 import { localeRouteMap, localizedHref } from "@/lib/locale-navigation";
 import { SiteFooter, SiteHeader, type Locale } from "./v5-site";
 import { homepageInsights } from "./homepage-insights";
+import { AskPhoenixServices } from "./askphoenix-services";
+import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import styles from "./homepage-v6.module.css";
 
 type Bilingual = readonly [string, string];
@@ -255,6 +257,8 @@ export function HomepageV6({ locale, wealthHref }: { locale: Locale; wealthHref:
           </div>
         </section>
 
+        <AskPhoenixServices locale={locale} />
+
         <section className={`${styles.section} ${styles.compassSection}`} aria-labelledby="compass-heading">
           <div className={styles.container}>
             <header className={styles.sectionHeader}>
@@ -339,7 +343,7 @@ export function HomepageV6({ locale, wealthHref }: { locale: Locale; wealthHref:
                   </div>
                   <div className={styles.learningCopy}>
                     <h3>{image && <BookOpen aria-hidden="true" strokeWidth={1.35} />}{copy(locale, topic)}</h3>
-                    {!image && <small>ASKWISE™</small>}
+                    {!image && <small>{locale === "zh" ? askPhoenixBrand.zh : askPhoenixBrand.en}</small>}
                   </div>
                 </Link>;
               })}
