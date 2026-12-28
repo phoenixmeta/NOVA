@@ -3,7 +3,7 @@ import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import styles from "./askphoenix-services.module.css";
 
 type Locale = "zh" | "en";
-export function AskPhoenixServices({ locale }: { locale: Locale }) {
+export function AskPhoenixServices({ locale, heading: Heading = "h2" }: { locale: Locale; heading?: "h1" | "h2" }) {
   const zh = locale === "zh";
   const t = (cn: string, en: string) => zh ? cn : en;
   const planned = [
@@ -15,7 +15,7 @@ export function AskPhoenixServices({ locale }: { locale: Locale }) {
   return <section className={styles.section} aria-labelledby="askphoenix-heading" data-testid="askphoenix-services">
     <div className={styles.container}>
       <p className={styles.eyebrow}>{askPhoenixBrand.mark}</p>
-      <h2 id="askphoenix-heading">{t(askPhoenixBrand.taglineZh, askPhoenixBrand.taglineEn)}</h2>
+      <Heading id="askphoenix-heading">{t(askPhoenixBrand.taglineZh, askPhoenixBrand.taglineEn)}</Heading>
       <p>{t("教育 · 身份 · 健康 · 财富。有问题，问凤。", "Education · Identity · Health · Wealth.")}</p>
       <p>{t("学校资料可免费查询；AI 服务尚未开放。", "School information is free to search; AI services are not open yet.")}</p>
       <ul className={styles.grid}>

@@ -11,6 +11,7 @@ mapping.set('/en/family-center','/zh/family-center');
 const routes=[...mapping.keys()].filter(p=>!p.endsWith('.xml'));
 const widths=[320,390,768,1440];
 const sheet=[];
+const addedChecks=[];
 (async () => {
   const browser=await chromium.launch({executablePath:process.env.NOVA_CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']});
   try {
@@ -46,6 +47,15 @@ const sheet=[];
           if(!info.logo)issues.push('header logo absent');
           if(!info.links.includes(mapping.get(route)))issues.push('locale counterpart');
 
+          const locale = route.slice(0,3);
+          if (route === locale || route === locale + '/askphoenix') {
+            const heading = page.locator('#askphoenix-heading');
+            const expectedTag = route === locale ? 'H2' : 'H1';
+            const pass = info.h1 === 1 && await heading.count() === 1 &&
+              await heading.isVisible() && (await heading.textContent()).trim().length > 0 &&
+              await heading.evaluate(element => element.tagName) === expectedTag;
+            addedChecks.push({route,check:'AskPhoenix heading',pass});
+          }
           if(errors.length)issues.push(...errors);
           for (width of widths) {
             await page.setViewportSize({width,height:900});
@@ -56,9 +66,13 @@ const sheet=[];
               const mobile = await page.locator("header details").isVisible();
               const nav = page.locator(mobile ? "header details nav" : "header .desktop-nav");
               if (mobile) await page.locator("header details summary").click();
-              for(const segment of ['education','identity','health','wealth','insights']) {
+              for(const segment of ['education','identity','health','wealth','askphoenix']) {
                 if (!await nav.locator(`a[href="${route}/${segment}"]`).isVisible()) viewportIssues.push('missing nav '+segment);
               }
+              const insightsPath = route + '/insights';
+              addedChecks.push({route,width,check:'Insights access outside primary navigation',pass:
+                await nav.locator('a[href="' + insightsPath + '"]').count() === 0 &&
+                await page.locator('main a[href="' + insightsPath + '"]').first().isVisible()});
               if (mobile) await page.locator("header details summary").click();
             }
             sheet.push({...info,width,route,status:response?.status(),layoutWidth:size,issues:viewportIssues});
@@ -109,12 +123,19 @@ const sheet=[];
       const r=await request.request.get(origin+suffix);
       if(r.status()!==200||!r.headers()['x-robots-tag']?.includes('noindex'))extra.push({path:suffix,issue:'public machine route '+r.status()});
     }
-    const result={routeCount:routes.length,checks:sheet.length,pass:sheet.filter(x=>!x.issues.length).length,images:localImages.size,badLinks:[...badLinks].sort(),badAnchors:[...badAnchors].sort(),extra,rows:sheet.map(({ids,links,images,...row})=>row).sort((a,b)=>a.width-b.width||a.route.localeCompare(b.route))};
+    for (const locale of ['/zh','/en']) {
+      const route = locale + '/insights';
+      const response = await request.request.get(origin + route);
+      addedChecks.push({route,check:'Insights route',pass:response.status() === 200});
+    }
+    const result={addedChecks,routeCount:routes.length,checks:sheet.length,pass:sheet.filter(x=>!x.issues.length).length,images:localImages.size,badLinks:[...badLinks].sort(),badAnchors:[...badAnchors].sort(),extra,rows:sheet.map(({ids,links,images,...row})=>row).sort((a,b)=>a.width-b.width||a.route.localeCompare(b.route))};
     fs.writeFileSync(process.env.NOVA_BROWSER_OUTPUT||'/tmp/nova-browser.json',JSON.stringify(result,null,2));
     console.log(JSON.stringify({...result,rows:result.rows.filter(x=>x.issues.length).slice(0,20)},null,2));
     assert.equal(result.pass,result.checks);
     assert.deepEqual(result.extra,[]);
     assert.deepEqual(result.badLinks,[]);
     assert.deepEqual(result.badAnchors,[]);
+    assert.equal(addedChecks.length,14);
+    assert.deepEqual(addedChecks.filter(check=>!check.pass),[]);
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error); process.exitCode=1;});

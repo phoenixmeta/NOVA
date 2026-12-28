@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AskPhoenixPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== "zh" && locale !== "en") notFound();
-  return <><SiteHeader locale={locale} page="askphoenix" /><main><AskPhoenixServices locale={locale} /></main><SiteFooter locale={locale} /></>;
+  return <><SiteHeader locale={locale} page="askphoenix" /><main><AskPhoenixServices locale={locale} heading="h1" /></main><SiteFooter locale={locale} /></>;
 }
