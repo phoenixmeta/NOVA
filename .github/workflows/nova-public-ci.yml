@@ -1,0 +1,79 @@
+name: NOVA Public Website CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nova-public-ci.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nova-public-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-website:
+    name: Public website build and regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NOVA_TEST_PORT: '3334'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.24.0'
+      - name: Verify source and install locked dependencies
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(node --version)" = v24.24.0
+          npm --version
+          npm ci --no-audit --no-fund
+          git diff --exit-code -- package.json package-lock.json
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
+      - name: Native Next.js build
+        run: npm run build
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Public website unit and route contracts
+        run: node --import ./tests/register-typescript.mjs --test tests/*.test.mjs
+      - name: Install isolated browser fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          browser="$RUNNER_TEMP/nova-browser"
+          npm install --prefix "$browser" --no-save --ignore-scripts --no-audit --no-fund playwright@1.57.0
+          node "$browser/node_modules/playwright/cli.js" install --with-deps chromium
+          echo "NOVA_PLAYWRIGHT_MODULE=$browser/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "NOVA_CHROMIUM=$(node -p "require(process.argv[1]).chromium.executablePath()" "$browser/node_modules/playwright")" >> "$GITHUB_ENV"
+      - name: Bilingual public browser and privacy boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NOVA_BROWSER_OUTPUT="$RUNNER_TEMP/nova-browser-result.json"
+          unset NOVA_PRIVATE_ACCOUNT_ENTRY_URL
+          npm start -- --port "$NOVA_TEST_PORT" > "$RUNNER_TEMP/nova-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 80 "$RUNNER_TEMP/nova-server.log" || true' EXIT
+          ready=0
+          for i in $(seq 1 60); do
+            if curl --fail --silent --output /dev/null "http://127.0.0.1:$NOVA_TEST_PORT/zh"; then ready=1; break; fi
+            kill -0 "$pid"
+            sleep 1
+          done
+          test "$ready" = 1
+          node tests/nova-public-browser.cjs
+          node --input-type=module - "$NOVA_BROWSER_OUTPUT" <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          assert.ok(r.routeCount>0);
+          assert.equal(r.checks,r.routeCount*4);
+          assert.equal(r.pass,r.checks);
+          console.log('NOVA_PUBLIC_BROWSER_PASS',r.checks,r.routeCount);
+          NODE
+          git diff --exit-code -- package.json package-lock.json
