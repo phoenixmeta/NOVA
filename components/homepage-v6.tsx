@@ -328,16 +328,15 @@ export function HomepageV6({ locale, wealthHref }: { locale: Locale; wealthHref:
           <div className={`${styles.container} ${styles.editorialLayout}`}>
             <header className={styles.sectionHeader}>
               <div>
-                <h2 id="learning-heading">{copy(locale, ["启明堂", "NOVA HALL"])}</h2>
-                {zh && <p className={styles.academyEnglish} lang="en">NOVA HALL</p>}
+                <h2 id="learning-heading">{copy(locale, ["学习与成长", "Learning and growth"])}</h2>
                 <p className={styles.sectionLead}>{copy(locale, ["面向家庭每个人的成长学堂，连接国际教育、学术发展与未来素养。", "Learning for the whole family, from international education to future skills."])}</p>
-                <Link className={styles.textLink} href={publicProductHref(locale, "/education/nova-hall")} data-v6-learning="academy">{copy(locale, ["进入启明堂", "Explore NOVA HALL"])} <Arrow /></Link>
+                <Link className={styles.textLink} href={publicProductHref(locale, "/education/learning-support")} data-v6-learning="academy">{copy(locale, ["了解学习支持", "Explore learning support"])} <Arrow /></Link>
               </div>
             </header>
             <div className={styles.learningGrid}>
               {academyTopics.map((topic, index) => {
                 const image = academyImages[index];
-                return <Link className={styles.learningCard} key={topic[1]} href={publicProductHref(locale, image ? "/education/nova-hall" : "/education#askwise")} data-v6-learning={image ? undefined : "askwise"}>
+                return <Link className={styles.learningCard} key={topic[1]} href={publicProductHref(locale, image ? "/education/learning-support" : "/education#askwise")} data-v6-learning={image ? undefined : "askwise"}>
                   <div className={styles.learningPhoto}>
                     {image ? <Image src={image} alt="" fill unoptimized sizes="(max-width: 700px) 45vw, 15vw" /> : <div className={styles.academyAi}><Sparkles aria-hidden="true" strokeWidth={1.2} /></div>}
                   </div>

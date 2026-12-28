@@ -16,7 +16,7 @@ export function EducationPortal({locale}: {locale: Locale}) {
     {id:"school", Icon:School, title:t("中小学教育","School education"), description:t("幼儿园 · 小学 · 中学 · 插班升中","Kindergarten · Primary · Secondary · School entry"), href:path("pathways")+"#education-pathways"},
     {id:"undergraduate", Icon:GraduationCap, title:t("本科升学","Undergraduate"), description:t("直录 · 副学士2+2 · 高年级入学","Direct entry · Sub-degree · Senior-year entry"), href:path("pathways")+"#education-pathways"},
     {id:"postgraduate", Icon:BookOpen, title:t("研究生升学","Postgraduate"), description:t("硕士 · 博士 · 全球规划","Master’s · Doctoral · Global planning"), href:path("postgraduate")},
-    {id:"academy", Icon:BrainCircuit, title:t("学术成长","Academic growth"), description:t(`启明堂 · 真人教学 · ${askPhoenixBrand.zh}`, `NOVA HALL · Live teaching · ${askPhoenixBrand.en}`), href:path("learning-support")+"#academy"},
+    {id:"academy", Icon:BrainCircuit, title:t("学术成长","Academic growth"), description:t(`学术成长 · ${askPhoenixBrand.zh}`, `Academic growth · ${askPhoenixBrand.en}`), href:path("learning-support")+"#academy"},
   ];
   return <div className={`${styles.page} ${styles.portal}`} lang={zh?"zh-CN":"en"} data-education-portal>
     <a className={styles.skipLink} href="#education-main">{t("跳至正文","Skip to content")}</a>

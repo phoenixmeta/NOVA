@@ -1,22 +1,29 @@
-import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { NovaHallEntry } from "@/components/nova-hall-entry";
-import { readNovaHallDisplayCatalog } from "@/lib/nova-hall-display-catalog";
+import Link from "@/components/public-link";
+import { SiteHeader, SiteFooter } from "@/components/v5-site";
 import { educationAlternates } from "@/lib/education-publication";
-import { approvedAoyuArtEnabled } from "@/lib/nova-hall-art";
+import styles from "@/components/education-knowledge.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export const dynamic = "force-dynamic";
+const notice = {
+  zh: {
+    title: "启明堂 NOVA HALL 迁移说明",
+    description: "启明堂已归属 PHOENIX META → SP08 鳌鱼｜问思洲。正式页面开放后，本入口将接通。",
+    back: "返回教育",
+  },
+  en: {
+    title: "Nova Hall relocation notice",
+    description: "Nova Hall now belongs to PHOENIX META → SP08 Aoyu | Wensizhou. This entry will connect once the official page is available.",
+    back: "Back to Education",
+  },
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (locale !== "zh" && locale !== "en") return {};
-  const title = locale === "zh" ? "启明堂 NOVA HALL" : "NOVA HALL · PHOENIX NOVA";
-  const description = locale === "zh"
-    ? `了解启明堂课程、导师服务与${askPhoenixBrand.zh}学习支持入口。`
-    : `Explore NOVA HALL courses, tutor support and the ${askPhoenixBrand.en} learning entry.`;
+  const { title, description } = notice[locale];
   return {
     title,
     description,
@@ -28,10 +35,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NovaHallPage({ params }: Props) {
   const { locale } = await params;
   if (locale !== "zh" && locale !== "en") notFound();
-  // Commercial first release: public course/service presentation only.
-  // Preserve the Meta login adapter for its separately accepted release.
-  // No environment variable or forwarded header activates it here.
-  const settings: Record<string, unknown> = {};
-  const catalog = await readNovaHallDisplayCatalog(undefined);
-  return <NovaHallEntry locale={locale} approvedArt={await approvedAoyuArtEnabled(settings)} catalog={catalog} />;
+  const copy = notice[locale];
+  return (
+    <>
+      <SiteHeader locale={locale} page="education" />
+      <main className={styles.page} data-testid="nova-hall-migration">
+        <section id="nova-hall-access" aria-labelledby="nova-hall-title">
+          <h1 id="nova-hall-title">{copy.title}</h1>
+          <p id="entry-title">{copy.description}</p>
+          <Link href={`/${locale}/education`}>{copy.back}</Link>
+        </section>
+      </main>
+      <SiteFooter locale={locale} />
+    </>
+  );
 }

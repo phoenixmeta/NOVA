@@ -103,12 +103,12 @@ export const EDUCATION_STAGE_DESCRIPTORS: readonly EducationStageDescriptor[] = 
   },
   {
     id: "academy",
-    names: { zh: "启明堂与学习支持", en: "NOVA HALL & Learning Support" },
+    names: { zh: "学习支持", en: "Learning Support" },
     descriptions: {
-      zh: "了解启明堂及学习支持产品的公开介绍与开放状态。",
-      en: "Review public descriptions and availability for NOVA HALL and learning support products.",
+      zh: "了解学习支持的公开介绍与开放状态。",
+      en: "Explore learning support and its availability.",
     },
-    routes: { zh: "/zh/education/nova-hall", en: "/en/education/nova-hall" },
+    routes: { zh: "/zh/education/learning-support", en: "/en/education/learning-support" },
   },
 ] as const;
 

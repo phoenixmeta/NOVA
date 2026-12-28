@@ -18,7 +18,6 @@ export const directoryGroups: readonly { title: Label; items: readonly Directory
     items: [
       { label: ["关于我们", "About Us"], path: localeRouteMap.about },
       { label: ["凤启洞察", "Phoenix Insights"], path: localeRouteMap.insights },
-      { label: ["启明堂", "NOVA HALL"], path: "/education/nova-hall" },
       { label: ["家庭中心", "Family Center"], path: localeRouteMap.family },
     ],
   },

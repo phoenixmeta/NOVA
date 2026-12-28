@@ -1,12 +1,9 @@
-import { askPhoenixBrand } from "@/lib/askphoenix-brand";
 import type { Metadata } from "next";
 import Link from "@/components/public-link";
 import { notFound } from "next/navigation";
-import { NovaHallPublishedCourses } from "@/components/nova-hall-published-courses";
 import { EducationLanding, EDUCATION_DETAIL_TITLES, isEducationDetailView } from "@/components/education-landing";
 import { normalizeSignatureQuoteSelection } from "@/lib/education-product-catalog.mjs";
 import { SiteHeader, SiteFooter } from "@/components/v5-site";
-import { readNovaHallDisplayCatalog } from "@/lib/nova-hall-display-catalog";
 import { EDUCATION_STAGE_DESCRIPTORS, UGC_FUNDED_INSTITUTIONS } from "@/lib/education-knowledge";
 import { educationAlternates, safeJsonLd, EDUCATION_PROPOSED_ORIGIN } from "@/lib/education-publication";
 import { educationUniversityProfiles } from "@/lib/education-university-profiles";
@@ -22,7 +19,6 @@ const preparation: Record<string, readonly [string, string][]> = {
   subdegrees: [["副学士、高级文凭、本科高年级入学与 Top-up Degree 是不同概念；应分别核实颁授机构、资格及课程内容。", "Associate degrees, higher diplomas, senior-year admission and top-up degrees are different concepts. Verify awarding institution, qualification and curriculum separately."], ["衔接安排不是自动录取。需查阅目标院校及具体专业的学分、学术背景、语言和申请条件。", "Progression does not mean automatic admission. Check the target institution and programme for credits, academic background, language and application conditions."], ["比较学制、费用和衔接目标时，记录官方来源及申请学年；本候选暂不展示未核实的衔接项目。", "Record official sources and intake year when comparing duration, fees and progression destinations. This candidate does not display unverified articulation programmes."]],
   postgraduate: [["授课型硕士、研究型硕士及博士的学习安排与申请材料不同，应以具体项目的官方要求为准。", "Taught master's, research master's and doctoral degrees differ in study arrangements and application materials. Use the specific programme's official requirements."], ["学术背景、语言、费用、学制和截止日期须按项目及入学季分别核实。未公布 GPA 要求时，不自行生成分数线。", "Verify academic background, language, fees, duration and deadlines by programme and intake. Do not invent a GPA threshold when none is published."], ["招生日期必须标明所属申请季。已截止或未核实的项目不能显示为当前开放。", "Dates must identify the application cycle. Closed or unverified programmes must not appear open."]],
   global: [["从学生实际修读的课程和目标学位出发，再查阅目标大学认可的申请资格。", "Start with the student's actual curriculum and target degree, then check qualifications accepted by the destination university."], ["IB、A-Level、AP 与 DSE 不应与单一国家绝对绑定。是否接受及附加科目要求以目标大学当年的规定为准。", "Do not bind IB, A-Level, AP or DSE exclusively to one country. Acceptance and additional subject requirements depend on the university's current rules."], ["比较路径时同时考虑课程选择、语言准备、申请周期及家庭长期安排。国家展示不代表合作关系或录取保证。", "Compare curriculum, language preparation, application cycle and longer-term family arrangements. Destination coverage does not imply partnerships or admission guarantees."]],
-  "nova-hall": [[`启明堂介绍课程及导师服务，Education Compass 协助识别需求，${askPhoenixBrand.zh}提供独立的学习支持入口。`, `NOVA HALL introduces course and tutor services. Education Compass identifies planning needs, and ${askPhoenixBrand.en} is a separate learning support entry.`], ["课程、导师、排期及费用须正式确认。本候选不伪造课程可预约状态或学员、导师登录。", "Courses, tutors, schedules and fees require confirmation. This candidate does not simulate bookable availability or student and tutor sign-in."], ["学习记录未来须关联既有获授权成员及学生身份。未建立安全交接前，不在此收集作业、成绩单或创建独立学生档案。", "Future learning records must reference existing authorised member and student identities. Until secure handoff exists, this entry does not collect homework or transcripts or create separate learner profiles."]],
 };
 function stageFor(section: string) { return EDUCATION_STAGE_DESCRIPTORS.find(stage => stage.routes.en.endsWith(`/${section}`)); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -45,7 +41,6 @@ export default async function EducationSection({ params, searchParams }: Props) 
   }
   const stage = stageFor(section); if (!stage || !preparation[section]) notFound();
   const zh = locale === "zh"; const t = (cn: string, en: string) => zh ? cn : en;
-  const novaHall = section === "nova-hall" ? await readNovaHallDisplayCatalog(undefined) : null;
   const url = educationAlternates(locale, section).canonical;
   const graph = { "@context": "https://schema.org", "@graph": [
     { "@type": "Organization", "@id": `${EDUCATION_PROPOSED_ORIGIN}/#phoenix-nova`, name: "Phoenix Nova™" },
@@ -57,7 +52,6 @@ export default async function EducationSection({ params, searchParams }: Props) 
     <header><p>{t("教育信息中心 · 候选预览", "Education information centre · Candidate preview")}</p><h1>{stage.names[locale]}</h1><p>{stage.descriptions[locale]}</p></header>
     <section><h2>{t("先了解路径，再核实适用条件。", "Understand the pathway, then verify the conditions.")}</h2>{preparation[section].map((pair, i) => <article key={i}><h3>{t(`规划准备 0${i + 1}`, `Planning step 0${i + 1}`)}</h3><p>{pair[zh ? 0 : 1]}</p></article>)}</section>
     {section === "hong-kong-universities" && <section><h2>{t("八所教资会资助大学 · 官方入口", "Eight UGC-funded universities · Official entries")}</h2><div className={styles.grid}>{UGC_FUNDED_INSTITUTIONS.map(university => <article key={university.entityId}><h3>{university.names[locale]}</h3><Link href={`/${locale}/education/universities/${educationUniversityProfiles.find(profile => profile.entityId === university.entityId)?.slug}`}>{t("查看独立资料页", "View university profile")} ↗</Link><p>{t("教资会资助大学；完整院校档案待审核。", "UGC-funded university; complete profile awaits review.")}</p><a href={university.officialHomepage!} rel="noopener noreferrer">{t("大学官方网站", "Official university website")} ↗</a></article>)}</div></section>}
-    {novaHall && <NovaHallPublishedCourses catalog={novaHall} locale={locale} />}
     <section><h2>{t("官方核实与下一步", "Official verification and next steps")}</h2><p>{t("院校、课程、入学资格、费用和日期应向官方逐项确认。本页不构成录取承诺。", "Verify institutions, curricula, eligibility, fees and dates with official sources. This page does not promise admission.")}</p><ul><li><a href="https://www.edb.gov.hk/en/student-parents/sch-info/sch-search/index.html">{t("教育局学校资料及检索", "Education Bureau school information and search")}</a></li><li><a href="https://www.ugc.edu.hk/eng/ugc/site_fund_inst.html">{t("教资会资助大学名录", "UGC-funded university directory")}</a></li></ul><Link href={`/${locale}/education#education-compass`}>{t("了解教育罗盘 · 暂未开放", "Explore Education Compass · Not open yet")}</Link><p><Link href={`/${locale}/education#consultation`}>{t("独立准备教育咨询", "Prepare an education consultation independently")}</Link></p></section>
   </main><SiteFooter locale={locale} appearance="v3" consultationPath="/education#consultation" /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(graph) }} /></div>;
 }

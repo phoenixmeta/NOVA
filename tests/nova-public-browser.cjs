@@ -128,6 +128,38 @@ const addedChecks=[];
       const response = await request.request.get(origin + route);
       addedChecks.push({route,check:'Insights route',pass:response.status() === 200});
     }
+    const legacyPaths = ['/zh/education/nova-hall', '/en/education/nova-hall'];
+    for (const route of legacyPaths) {
+      const response = await request.request.get(origin + route, {maxRedirects:0});
+      const html = await response.text();
+      const alternate = legacyPaths.find(path => path !== route);
+      addedChecks.push({route,check:'Bilingual Nova Hall migration metadata and notice',pass:
+        response.status() === 200 && !response.headers().location &&
+        html.includes('data-testid="nova-hall-migration"') && html.includes('PHOENIX META') &&
+        html.includes('SP08') && html.includes('href="https://phoenixnova.com.cn' + route + '"') &&
+        html.includes('href="https://phoenixnova.com.cn' + alternate + '"') &&
+        response.headers()['x-robots-tag']?.includes('noindex') === true &&
+        !html.includes('data-testid="nova-hall-login"')});
+      const alias = route.replace(/nova-hall$/, 'academy');
+      const redirected = await request.request.get(origin + alias + '?ref=legacy', {maxRedirects:0});
+      const location = redirected.headers().location;
+      addedChecks.push({route:alias,check:'Nova Hall legacy alias preserves query',pass:
+        redirected.status() === 308 && !!location &&
+        new URL(location, origin).href === origin + route + '?ref=legacy'});
+    }
+    const promoted = [...byPath.values()].filter(row => !legacyPaths.includes(row.route)).flatMap(row =>
+      (row.links ?? []).filter(link => {
+        const target = new URL(link, origin + row.route);
+        return target.origin === origin && (legacyPaths.includes(target.pathname) ||
+          /^\/(zh|en)\/education\/academy\/?$/.test(target.pathname));
+      }).map(link => ({route:row.route,link})));
+    addedChecks.push({check:'No live Nova Hall promotion links on NOVA',pass:promoted.length === 0,promoted});
+    for (const route of ['/sitemap.xml','/sitemap-education.xml']) {
+      const response = await request.request.get(origin + route);
+      const xml = await response.text();
+      addedChecks.push({route,check:'Migration routes excluded from sitemap',pass:
+        response.status() === 200 && !xml.includes('/education/nova-hall') && !xml.includes('/education/academy')});
+    }
     const result={addedChecks,routeCount:routes.length,checks:sheet.length,pass:sheet.filter(x=>!x.issues.length).length,images:localImages.size,badLinks:[...badLinks].sort(),badAnchors:[...badAnchors].sort(),extra,rows:sheet.map(({ids,links,images,...row})=>row).sort((a,b)=>a.width-b.width||a.route.localeCompare(b.route))};
     fs.writeFileSync(process.env.NOVA_BROWSER_OUTPUT||'/tmp/nova-browser.json',JSON.stringify(result,null,2));
     console.log(JSON.stringify({...result,rows:result.rows.filter(x=>x.issues.length).slice(0,20)},null,2));
@@ -135,7 +167,7 @@ const addedChecks=[];
     assert.deepEqual(result.extra,[]);
     assert.deepEqual(result.badLinks,[]);
     assert.deepEqual(result.badAnchors,[]);
-    assert.equal(addedChecks.length,14);
+    assert.equal(addedChecks.length,21);
     assert.deepEqual(addedChecks.filter(check=>!check.pass),[]);
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error); process.exitCode=1;});

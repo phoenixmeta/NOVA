@@ -27,15 +27,8 @@ export function EducationAskwiseIsland({ locale }: { locale: Locale }) {
   return <div className={styles.page}>
       <section className={`${styles.section} ${styles.learningSection}`} id="academy" aria-labelledby="learning-title"><div className={styles.container}>
         <div className={styles.learningAtmosphere} aria-hidden="true" data-testid="askwise-island-scene" />
-        <header className={styles.sectionHeading}><div><p className={styles.eyebrow}>{t(`${askPhoenixBrand.zh} · 学习空间`, `${askPhoenixBrand.en} · Learning space`)}</p><h2 id="learning-title">{t("以问启思，以思致远。", "Ask to reflect. Reflect to go further.")}</h2><p>{t(`以启开智，以明照心。启明堂与${askPhoenixBrand.zh}，陪伴学习与成长。`, `Open the mind through learning. NOVA HALL and ${askPhoenixBrand.en} support learning and growth.`)}</p></div></header>
-        <div className={styles.productGrid} data-testid="askwise-product-grid">
-          <article className={styles.productCard} id="academy-booking" data-testid="nova-hall-product" data-product-entry="nova-hall">
-            <ProductBuildingIcon building="hall" />
-            <h3 id="academy-title">启明堂</h3><p className={styles.productNameEn} data-product-name-en>NOVA HALL</p><p className={styles.productKeywords} data-product-keywords>{t("课程 · 导师 · 教学 · 成长", "Courses · Mentors · Teaching · Growth")}</p>
-            <p className={styles.entryState}>{t("启明堂在线学习暂未开放。可先查看课程及导师服务。", "Online learning in Nova Hall is not open yet. Browse courses and mentors.")}</p>
-            <a className={styles.entryButton} href={`/${locale}/education/nova-hall`} data-testid="nova-hall-public-link">{t("查看启明堂课程 →", "Explore Nova Hall courses →")}</a>
-            <button className={styles.entryButton} type="button" disabled data-testid="nova-hall-login-disabled" data-product-entry-button>{t("进入启明堂 →", "Enter Nova Hall →")}</button>
-          </article>
+        <header className={styles.sectionHeading}><div><p className={styles.eyebrow}>{t(`${askPhoenixBrand.zh} · 学习空间`, `${askPhoenixBrand.en} · Learning space`)}</p><h2 id="learning-title">{t("以问启思，以思致远。", "Ask to reflect. Reflect to go further.")}</h2><p>{t(`以启开智，以明照心。${askPhoenixBrand.zh}，陪伴学习与成长。`, `Open the mind through learning. ${askPhoenixBrand.en} supports learning and growth.`)}</p></div></header>
+        <div className={styles.productGrid} id="academy-booking" data-testid="askwise-product-grid">
           <article className={styles.productCard} id="askwise" data-testid="askwise-product" data-product-entry="askwise">
             <ProductBuildingIcon building="gate" />
             <h3 id="askwise-title">{t(askPhoenixBrand.zh, "Learning support")}</h3><p className={styles.productNameEn} data-product-name-en lang="en">{askPhoenixBrand.en}</p>
